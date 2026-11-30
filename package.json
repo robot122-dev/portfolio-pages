@@ -1,0 +1,19 @@
+{
+  "name": "vadim-portfolio",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "^24.0.0"
+  },
+  "scripts": {
+    "dev": "nuxt dev",
+    "generate": "nuxt generate",
+    "verify": "node --test checks/static.test.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/golos-text": "^5.2.0",
+    "nuxt": "4.7.0",
+    "vue": "^3.5.0",
+    "vue-router": "^4.6.0"
+  }
+}
