@@ -4,7 +4,7 @@ import { profile, work } from '../data/portfolio'
 const base = useRuntimeConfig().app.baseURL
 useSeoMeta({
   title: `${profile.name} — ${profile.role}`,
-  description: 'Вадим Бычков. Разработка на PHP и 1С-Битрикс, каталоги, интеграции и диагностика сбоев. Избранные работы и контакты.',
+  description: 'Вадим Бычков. Frontend-разработка на JavaScript и TypeScript, Vue, Nuxt, работа с API и производительность. Избранные работы и контакты.',
 })
 </script>
 
@@ -13,7 +13,7 @@ useSeoMeta({
     <div class="hero-copy">
       <p class="eyebrow">{{ profile.role }}</p>
       <h1 id="profile-title">Вадим<br>Бычков</h1>
-      <p class="hero-lead">Развиваю магазины на 1С-Битрикс, настраиваю обмен данными и разбираюсь, где возникают сбои в рабочей среде.</p>
+      <p class="hero-lead">Разрабатываю интерфейсы на JavaScript и TypeScript. В коммерческих проектах работал с Vue 3 и Nuxt 3: дорабатывал каталоги, личный кабинет и формы.</p>
       <div class="actions">
         <a class="button button-primary" :href="`${base}work/`">Смотреть работы <span aria-hidden="true">↗</span></a>
         <a class="button button-outline" :href="`${base}experience/`">Обо мне</a>
@@ -27,7 +27,7 @@ useSeoMeta({
   <section class="home-about" aria-labelledby="home-about-title">
     <h2 id="home-about-title">Где я полезен</h2>
     <div>
-      <p>Чаще всего я работаю с задачами на стыке кода и данных: когда импорт должен обновить нужный каталог, форма — передать проверенную заявку, а правку нужно подтвердить на стенде.</p>
+      <p>Помогаю там, где интерфейс зависит от данных: в конфигураторах, каталогах и личных кабинетах. Могу проследить весь сценарий, от фильтра или поля формы до запроса к API, расчёта стоимости и передачи заявки в CRM.</p>
       <a class="text-link" :href="`${base}experience/`">Опыт и подход к работе <span aria-hidden="true">→</span></a>
     </div>
   </section>

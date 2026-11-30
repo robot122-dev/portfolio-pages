@@ -267,6 +267,16 @@ a:focus-visible { outline: 2px solid var(--rust); outline-offset: 5px; }
 .stack dt { font-weight: 680; }
 .stack dd { color: var(--muted); margin-top: .16rem; }
 
+.career { gap: 1rem; }
+.career .career-period { font: .8rem var(--mono); margin-block: .25rem; }
+.certificate { width: min(100%, 34rem); }
+.certificate a { display: block; color: var(--green); text-decoration: none; }
+.certificate img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); }
+.certificate a .text-link { text-decoration: underline; }
+.certificate figcaption { color: var(--muted); font-size: .89rem; }
+.figure-vehicle-catalog { --panel: #dbe7d9; }
+.figure-wordpress-performance { --panel: #e8e5d1; --panel-rule: #b7b39e; }
+
 .case { padding-top: clamp(1.2rem, 3vw, 2.7rem); }
 .case-heading { padding-top: 1rem; }
 .case-heading h1 { font-size: clamp(2.6rem, 6.1vw, 6.3rem); max-width: 19ch; }
@@ -332,7 +342,7 @@ a:focus-visible { outline: 2px solid var(--rust); outline-offset: 5px; }
   .hero-portrait { max-width: 23rem; }
   .feature, .feature + .feature, .archive { grid-template-columns: minmax(0, 1fr); }
   .feature + .feature .feature-copy, .feature + .feature .case-figure { grid-column: auto; grid-row: auto; }
-  .archive-nav { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .65rem; }
+  .archive-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; }
 }
 
 @media (max-width: 36rem) {

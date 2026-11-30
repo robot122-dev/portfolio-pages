@@ -4,7 +4,7 @@ import { work, workTopics } from '../../data/portfolio'
 const base = useRuntimeConfig().app.baseURL
 useSeoMeta({
   title: 'Архив работ — Вадим Бычков',
-  description: 'Четыре кейса о каталогах, производительности и серверной проверке заявок.',
+  description: 'Кейсы о Vue и Nuxt, конфигураторах, работе с каталогами, производительности и серверной проверке заявок.',
 })
 </script>
 

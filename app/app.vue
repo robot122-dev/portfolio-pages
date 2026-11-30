@@ -25,7 +25,7 @@ const inArchive = path === '/work' || path.startsWith('/work/')
     <div class="wrap contact-inner">
       <div class="contact-copy">
         <h2>Связаться со мной</h2>
-        <p>Если нужна помощь с каталогом, интеграцией или поиском причины сбоя, расскажите, что происходит и какой результат нужен.</p>
+        <p>Если нужно доработать интерфейс, подключить API или разобраться со сбоем, расскажите о задаче и ожидаемом результате.</p>
       </div>
       <address class="contact-links">
         <a :href="`https://t.me/${profile.telegram}`" class="contact-action">

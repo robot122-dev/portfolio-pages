@@ -6,13 +6,16 @@ import { test } from 'node:test'
 const output = resolve('.output/public')
 const base = process.env.NUXT_APP_BASE_URL || '/'
 const pages = {
-  'index.html': 'Почему каталог падал при массовом сохранении',
-  'experience/index.html': 'Обо мне',
+  'index.html': 'Frontend-разработчик',
+  'experience/index.html': 'Case Lab',
   'work/index.html': 'Архив работ',
   'work/catalog-save/index.html': 'два товара',
   'work/mobile-details/index.html': '124',
   'work/catalog-import/index.html': 'Три каталога',
   'work/calculator-forms/index.html': 'капчу',
+  'work/baumech-configurator/index.html': 'Пятишаговый конфигуратор',
+  'work/vehicle-catalog/index.html': 'Позиция прокрутки',
+  'work/wordpress-performance/index.html': '215 КБ',
   '404.html': 'Страница не найдена',
 }
 
@@ -30,5 +33,8 @@ test('публикуются все страницы, доступные без 
       await readFile(resolve(output, target.endsWith('/') || !target ? target + 'index.html' : target))
     }
   }
+  const about = await readFile(resolve(output, 'experience/index.html'), 'utf8')
+  assert.ok(about.includes('href="' + base + 'case-lab-javascript.webp"'))
+  assert.ok(about.includes('src="' + base + 'case-lab-javascript.webp"'))
   assert.deepEqual((await readdir(output, { recursive: true })).filter(file => /(?:^|\/)(?:admin|api)(?:\/|$)/.test(file)), [])
 })

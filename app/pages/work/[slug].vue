@@ -33,7 +33,7 @@ useSeoMeta({
         <p>{{ entry.decision }}</p>
       </section>
       <section>
-        <h2>Как проверили</h2>
+        <h2>Результат и проверка</h2>
         <div>
           <p>{{ entry.evidence }}</p>
           <p class="scope">{{ entry.scope }}</p>
