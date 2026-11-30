@@ -20,7 +20,6 @@ const path = useRoute().path
   <footer id="contact" class="site-footer wrap">
     <div>
       <h2>Связаться</h2>
-      <p>По работе и сотрудничеству</p>
     </div>
     <address>
       <a :href="`mailto:${profile.email}`">{{ profile.email }}</a>

@@ -5,7 +5,7 @@ export default defineNuxtConfig({
   devtools: { enabled: false },
   features: { inlineStyles: false },
   routeRules: { '/**': { noScripts: true } },
-  css: ['@fontsource-variable/golos-text', '~/assets/site.css'],
+  css: ['@fontsource-variable/onest', '@fontsource/ibm-plex-mono/400.css', '~/assets/site.css'],
   app: {
     head: {
       htmlAttrs: { lang: 'ru' },
@@ -27,11 +27,11 @@ export default defineNuxtConfig({
     },
     hooks: {
       'prerender:generate'(route) {
-        if (!route.fileName?.endsWith('.html') || !route.data) return
+        if (!route.fileName?.endsWith('.html') || !route.contents) return
         // Nuxt 4.7 emits navigation hints even for scriptless routes,
-        // and Nitro 2.14 hands route.data over as bytes, not a string.
-        const html = typeof route.data === 'string' ? route.data : new TextDecoder().decode(route.data)
-        route.data = html.replace(/<script type="speculationrules">[\s\S]*?<\/script>/g, '')
+        // and Nitro 2.14 hands route.contents over as bytes, not a string.
+        const html = typeof route.contents === 'string' ? route.contents : new TextDecoder().decode(route.contents)
+        route.contents = html.replace(/<script type="speculationrules">[\s\S]*?<\/script>/g, '')
         if (route.route === '/not-found') route.fileName = '/404.html'
       },
     },

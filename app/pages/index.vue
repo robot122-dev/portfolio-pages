@@ -2,44 +2,72 @@
 import { profile, work } from '../data/portfolio'
 
 const base = useRuntimeConfig().app.baseURL
+const [investigation, experiment] = work
+
 useSeoMeta({
-  title: 'Вадим Бычков — PHP-разработчик',
+  title: `${profile.name} — ${profile.role}`,
   description: 'Избранные задачи Вадима Бычкова: каталоги, интеграции и диагностика веб-проектов.',
 })
 </script>
 
 <template>
-  <section class="hero" aria-labelledby="profile-title">
-    <div class="intro">
+  <section class="cover layout" aria-labelledby="profile-title">
+    <h1 id="profile-title">{{ profile.name }}</h1>
+    <div class="cover-aside">
       <p class="role">{{ profile.role }}</p>
-      <h1 id="profile-title">{{ profile.name }}</h1>
       <p class="focus">{{ profile.focus }}</p>
-      <a class="primary-link" :href="`${base}experience/`">Посмотреть опыт</a>
     </div>
-
-    <article class="feature" aria-labelledby="feature-title">
-      <h2 id="feature-title">{{ work[0].title }}</h2>
-      <dl class="trace">
-        <div><dt>Журнал</dt><dd>Ошибки массового сохранения в рабочем магазине.</dd></div>
-        <div><dt>Код</dt><dd>Два обработчика получали свойство в разных форматах.</dd></div>
-        <div><dt>Стенд</dt><dd>Сохранили два товара и сверили данные с базой.</dd></div>
-      </dl>
-      <a class="detail-link" :href="`${base}work/${work[0].slug}/`">Читать разбор</a>
-    </article>
   </section>
 
-  <section class="experiment" aria-labelledby="experiment-title">
-    <div>
-      <h2 id="experiment-title">{{ work[1].title }}</h2>
-      <p>{{ work[1].summary }} Замер убедил оставить текущую реализацию.</p>
-      <a class="detail-link" :href="`${base}work/${work[1].slug}/`">Как сравнивали</a>
+  <article class="feature layout" aria-labelledby="feature-title">
+    <div class="case-intro">
+      <h2 id="feature-title">{{ investigation.title }}</h2>
+      <p>{{ investigation.summary }}</p>
+      <a class="case-link" :href="`${base}work/${investigation.slug}/`">
+        Читать разбор <span aria-hidden="true">→</span>
+      </a>
     </div>
-    <figure>
+
+    <figure class="signal">
+      <figcaption>Массовое сохранение товаров</figcaption>
+      <ol class="signal-flow">
+        <li>
+          <span class="signal-label">В журнале</span>
+          <strong>HTTP 500</strong>
+          <p>Сбой в рабочем магазине</p>
+        </li>
+        <li>
+          <span class="signal-label">В коде</span>
+          <strong>2 формата</strong>
+          <p>Админка и обмен с 1С</p>
+        </li>
+        <li>
+          <span class="signal-label">На стенде</span>
+          <strong>HTTP 200</strong>
+          <p>Два товара сохранены</p>
+        </li>
+      </ol>
+      <div class="signal-note">Значения двух товаров сверили с БД</div>
+    </figure>
+  </article>
+
+  <section class="experiment layout" aria-labelledby="experiment-title">
+    <div class="case-intro">
+      <h2 id="experiment-title">{{ experiment.title }}</h2>
+      <p>Убрали анимацию в тестовом варианте, измерили задержку и оставили текущую реализацию.</p>
+      <a class="case-link" :href="`${base}work/${experiment.slug}/`">
+        Как сравнивали <span aria-hidden="true">→</span>
+      </a>
+    </div>
+    <figure class="benchmark">
       <figcaption>Медиана задержки раскрытия на локальном стенде</figcaption>
       <dl class="measurement">
-        <div><dt>Текущая версия</dt><dd>100 мс</dd></div>
-        <div><dt>Без анимации</dt><dd>124 мс</dd></div>
+        <div v-for="sample in experiment.measurements" :key="sample.label">
+          <dt>{{ sample.label }}</dt>
+          <dd><meter :value="sample.ms" min="0" max="140" :aria-label="sample.label" /> <strong>{{ sample.ms }} мс</strong></dd>
+        </div>
       </dl>
+      <div class="measurement-scale" aria-hidden="true"><span>0</span><span>70</span><span>140 мс</span></div>
     </figure>
   </section>
 </template>

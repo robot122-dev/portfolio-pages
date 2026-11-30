@@ -11,9 +11,13 @@
     "verify": "node --test checks/static.test.mjs"
   },
   "dependencies": {
-    "@fontsource-variable/golos-text": "^5.2.0",
+    "@fontsource-variable/onest": "5.3.1",
+    "@fontsource/ibm-plex-mono": "5.3.0",
     "nuxt": "4.7.0",
     "vue": "^3.5.0",
     "vue-router": "^4.6.0"
+  },
+  "overrides": {
+    "minimatch": "11.0.9"
   }
 }
