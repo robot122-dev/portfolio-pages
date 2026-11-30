@@ -7,7 +7,8 @@ const output = resolve('.output/public')
 const base = process.env.NUXT_APP_BASE_URL || '/'
 const pages = {
   'index.html': 'Почему каталог падал при массовом сохранении',
-  'experience/index.html': 'Опыт',
+  'experience/index.html': 'Обо мне',
+  'work/index.html': 'Архив работ',
   'work/catalog-save/index.html': 'два товара',
   'work/mobile-details/index.html': '124',
   'work/catalog-import/index.html': 'Три каталога',

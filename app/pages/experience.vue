@@ -1,37 +1,42 @@
 <script setup lang="ts">
-import { experience, work } from '../data/portfolio'
+import { experience } from '../data/portfolio'
 
 const base = useRuntimeConfig().app.baseURL
 useSeoMeta({
-  title: 'Опыт — Вадим Бычков',
-  description: 'Проекты и рабочий стек: PHP, 1С-Битрикс, каталоги и интеграции.',
+  title: 'Обо мне и мой опыт — Вадим Бычков',
+  description: 'Опыт Вадима Бычкова в PHP-разработке, работе с 1С-Битрикс, интеграциях и диагностике веб-проектов.',
 })
 </script>
 
 <template>
-  <div class="experience-page">
-    <div class="page-heading">
-      <h1>Опыт</h1>
-      <p>Веб-разработка, каталоги и интеграции.</p>
-    </div>
-    <section class="experience-work layout" aria-labelledby="work-title">
-      <h2 id="work-title">Избранные задачи</h2>
-      <ul class="work-list">
-        <li v-for="entry in work" :key="entry.slug">
-          <h3><a :href="`${base}work/${entry.slug}/`">{{ entry.title }}</a></h3>
-          <p>{{ entry.summary }}</p>
-        </li>
-      </ul>
+  <article class="experience-page">
+    <header class="page-heading">
+      <h1>Обо мне</h1>
+      <p>Я Вадим Бычков, PHP-разработчик. Занимаюсь развитием и поддержкой веб-проектов на 1С-Битрикс.</p>
+    </header>
+    <section class="about-story" aria-labelledby="about-story-title">
+      <h2 id="about-story-title">Какие задачи беру</h2>
+      <div>
+        <p>Работаю с товарными каталогами, обменом с 1С и формами, из которых заявки попадают в CRM. Разбираю ошибки, где виден только симптом: не сохраняется свойство, импорт затрагивает соседний сайт или форма пропускает заявку без проверки.</p>
+        <p>Моя часть работы включает и диагностику: смотрю журналы и данные, воспроизвожу сценарий и проверяю, как правка ведёт себя на стенде.</p>
+      </div>
     </section>
-    <section class="experience-stack layout" aria-labelledby="stack-title">
+    <section class="about-story" aria-labelledby="practice-title">
+      <h2 id="practice-title">Как работаю</h2>
+      <div>
+        <p>Сначала выясняю, где расходятся ожидание и данные. Затем проверяю изменение в сценарии, где возникла ошибка, и фиксирую, что подтверждено. Если идея обещает ускорение, сравниваю варианты в одинаковых условиях.</p>
+        <p>Использую AI-инструменты в разработке. Результат сверяю с исходным кодом, журналами и измерениями.</p>
+      </div>
+    </section>
+    <section class="about-story" aria-labelledby="stack-title">
       <h2 id="stack-title">Рабочий стек</h2>
-      <dl>
+      <dl class="stack">
         <div v-for="[area, details] in experience" :key="area">
           <dt>{{ area }}</dt>
           <dd>{{ details }}</dd>
         </div>
       </dl>
     </section>
-    <p class="practice">Использую AI-инструменты при разработке. Результаты сверяю по коду, журналам и тестам.</p>
-  </div>
+    <a class="button button-primary" :href="`${base}work/`">Посмотреть работы <span aria-hidden="true">↗</span></a>
+  </article>
 </template>

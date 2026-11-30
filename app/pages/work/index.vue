@@ -1,0 +1,33 @@
+<script setup lang="ts">
+import { work, workTopics } from '../../data/portfolio'
+
+const base = useRuntimeConfig().app.baseURL
+useSeoMeta({
+  title: 'Архив работ — Вадим Бычков',
+  description: 'Четыре кейса о каталогах, производительности и серверной проверке заявок.',
+})
+</script>
+
+<template>
+  <div class="page-heading">
+    <h1>Архив работ</h1>
+    <p>Рабочие задачи, инженерные решения и результаты, которые удалось проверить.</p>
+  </div>
+  <div class="archive">
+    <nav class="archive-nav" aria-label="Темы работ">
+      <a v-for="topic in workTopics" :key="topic.id" :href="`#${topic.id}`">{{ topic.title }} <span aria-hidden="true">↓</span></a>
+    </nav>
+    <div class="archive-groups">
+      <section v-for="topic in workTopics" :id="topic.id" :key="topic.id" class="archive-group">
+        <h2>{{ topic.title }}</h2>
+        <article v-for="entry in work.filter(item => item.topic === topic.id)" :key="entry.slug" class="archive-entry">
+          <div class="archive-result"><span>Результат</span><strong>{{ entry.result }}</strong></div>
+          <div>
+            <h3><a :href="`${base}work/${entry.slug}/`">{{ entry.title }} <span aria-hidden="true">↗</span></a></h3>
+            <p>{{ entry.summary }}</p>
+          </div>
+        </article>
+      </section>
+    </div>
+  </div>
+</template>

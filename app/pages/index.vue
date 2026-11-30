@@ -2,72 +2,50 @@
 import { profile, work } from '../data/portfolio'
 
 const base = useRuntimeConfig().app.baseURL
-const [investigation, experiment] = work
-
 useSeoMeta({
   title: `${profile.name} — ${profile.role}`,
-  description: 'Избранные задачи Вадима Бычкова: каталоги, интеграции и диагностика веб-проектов.',
+  description: 'Вадим Бычков. Разработка на PHP и 1С-Битрикс, каталоги, интеграции и диагностика сбоев. Избранные работы и контакты.',
 })
 </script>
 
 <template>
-  <section class="cover layout" aria-labelledby="profile-title">
-    <h1 id="profile-title">{{ profile.name }}</h1>
-    <div class="cover-aside">
-      <p class="role">{{ profile.role }}</p>
-      <p class="focus">{{ profile.focus }}</p>
+  <section class="hero" aria-labelledby="profile-title">
+    <div class="hero-copy">
+      <p class="eyebrow">{{ profile.role }}</p>
+      <h1 id="profile-title">Вадим<br>Бычков</h1>
+      <p class="hero-lead">Развиваю магазины на 1С-Битрикс, настраиваю обмен данными и разбираюсь, где возникают сбои в рабочей среде.</p>
+      <div class="actions">
+        <a class="button button-primary" :href="`${base}work/`">Смотреть работы <span aria-hidden="true">↗</span></a>
+        <a class="button button-outline" :href="`${base}experience/`">Обо мне</a>
+      </div>
+    </div>
+    <div class="hero-portrait">
+      <img :src="`${base}portrait.webp`" alt="Портрет Вадима Бычкова" width="700" height="700" fetchpriority="high" decoding="async">
     </div>
   </section>
 
-  <article class="feature layout" aria-labelledby="feature-title">
-    <div class="case-intro">
-      <h2 id="feature-title">{{ investigation.title }}</h2>
-      <p>{{ investigation.summary }}</p>
-      <a class="case-link" :href="`${base}work/${investigation.slug}/`">
-        Читать разбор <span aria-hidden="true">→</span>
-      </a>
+  <section class="home-about" aria-labelledby="home-about-title">
+    <h2 id="home-about-title">Где я полезен</h2>
+    <div>
+      <p>Чаще всего я работаю с задачами на стыке кода и данных: когда импорт должен обновить нужный каталог, форма — передать проверенную заявку, а правку нужно подтвердить на стенде.</p>
+      <a class="text-link" :href="`${base}experience/`">Опыт и подход к работе <span aria-hidden="true">→</span></a>
     </div>
+  </section>
 
-    <figure class="signal">
-      <figcaption>Массовое сохранение товаров</figcaption>
-      <ol class="signal-flow">
-        <li>
-          <span class="signal-label">В журнале</span>
-          <strong>HTTP 500</strong>
-          <p>Сбой в рабочем магазине</p>
-        </li>
-        <li>
-          <span class="signal-label">В коде</span>
-          <strong>2 формата</strong>
-          <p>Админка и обмен с 1С</p>
-        </li>
-        <li>
-          <span class="signal-label">На стенде</span>
-          <strong>HTTP 200</strong>
-          <p>Два товара сохранены</p>
-        </li>
-      </ol>
-      <div class="signal-note">Значения двух товаров сверили с БД</div>
-    </figure>
-  </article>
-
-  <section class="experiment layout" aria-labelledby="experiment-title">
-    <div class="case-intro">
-      <h2 id="experiment-title">{{ experiment.title }}</h2>
-      <p>Убрали анимацию в тестовом варианте, измерили задержку и оставили текущую реализацию.</p>
-      <a class="case-link" :href="`${base}work/${experiment.slug}/`">
-        Как сравнивали <span aria-hidden="true">→</span>
-      </a>
+  <section class="selected" aria-labelledby="selected-title">
+    <div class="section-head">
+      <h2 id="selected-title">Избранные работы</h2>
+      <a class="text-link desktop-link" :href="`${base}work/`">Весь архив <span aria-hidden="true">→</span></a>
     </div>
-    <figure class="benchmark">
-      <figcaption>Медиана задержки раскрытия на локальном стенде</figcaption>
-      <dl class="measurement">
-        <div v-for="sample in experiment.measurements" :key="sample.label">
-          <dt>{{ sample.label }}</dt>
-          <dd><meter :value="sample.ms" min="0" max="140" :aria-label="sample.label" /> <strong>{{ sample.ms }} мс</strong></dd>
-        </div>
-      </dl>
-      <div class="measurement-scale" aria-hidden="true"><span>0</span><span>70</span><span>140 мс</span></div>
-    </figure>
+    <article v-for="entry in work.slice(0, 2)" :key="entry.slug" class="feature">
+      <div class="feature-copy">
+        <p class="eyebrow">{{ entry.area }}</p>
+        <h3>{{ entry.title }}</h3>
+        <p>{{ entry.summary }}</p>
+        <a class="text-link" :aria-label="`Читать кейс: ${entry.title}`" :href="`${base}work/${entry.slug}/`">Читать кейс <span aria-hidden="true">→</span></a>
+      </div>
+      <CaseFigure :entry="entry" />
+    </article>
+    <a class="button button-outline" :href="`${base}work/`">Все кейсы <span aria-hidden="true">→</span></a>
   </section>
 </template>

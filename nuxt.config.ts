@@ -5,7 +5,7 @@ export default defineNuxtConfig({
   devtools: { enabled: false },
   features: { inlineStyles: false },
   routeRules: { '/**': { noScripts: true } },
-  css: ['@fontsource-variable/onest', '@fontsource/ibm-plex-mono/400.css', '~/assets/site.css'],
+  css: ['@fontsource/pt-serif/400.css', '@fontsource-variable/onest', '@fontsource/ibm-plex-mono/400.css', '~/assets/site.css'],
   app: {
     head: {
       htmlAttrs: { lang: 'ru' },
@@ -23,7 +23,7 @@ export default defineNuxtConfig({
       crawlLinks: false,
       failOnError: true,
       ignore: ['/200.html', '/404.html'],
-      routes: ['/', '/experience', '/not-found', ...work.map(entry => `/work/${entry.slug}`)],
+      routes: ['/', '/experience', '/work', '/not-found', ...work.map(entry => `/work/${entry.slug}`)],
     },
     hooks: {
       'prerender:generate'(route) {

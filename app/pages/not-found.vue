@@ -4,10 +4,13 @@ useSeoMeta({ title: 'Страница не найдена — Вадим Быч�
 </script>
 
 <template>
-  <section>
-    <div class="page-heading">
-      <h1>Страница не найдена</h1>
-      <a class="detail-link" :href="base">Вернуться на главную</a>
+  <section class="page-heading not-found">
+    <p class="eyebrow">404</p>
+    <h1>Страница не найдена</h1>
+    <p>Выберите работу в архиве или вернитесь на главную.</p>
+    <div class="actions">
+      <a class="button button-primary" :href="`${base}work/`">Открыть архив</a>
+      <a class="button button-outline" :href="base">На главную</a>
     </div>
   </section>
 </template>

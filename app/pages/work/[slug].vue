@@ -2,9 +2,12 @@
 import { work } from '../../data/portfolio'
 
 const base = useRuntimeConfig().app.baseURL
-const entry = work.find(item => item.slug === useRoute().params.slug)
+const slug = useRoute().params.slug
+const index = work.findIndex(item => item.slug === slug)
+const entry = work[index]
 if (!entry) throw createError({ statusCode: 404 })
 
+const next = work[(index + 1) % work.length]!
 useSeoMeta({
   title: `${entry.title} — Вадим Бычков`,
   description: entry.summary,
@@ -13,24 +16,34 @@ useSeoMeta({
 
 <template>
   <article class="case">
-    <a class="detail-link" :href="`${base}experience/`">Все задачи</a>
-    <div class="page-heading">
+    <a class="text-link backlink" :href="`${base}work/`"><span aria-hidden="true">←</span> Архив работ</a>
+    <header class="page-heading case-heading">
+      <p class="eyebrow">{{ entry.area }}</p>
       <h1>{{ entry.title }}</h1>
       <p>{{ entry.summary }}</p>
+    </header>
+    <CaseFigure :entry="entry" />
+    <div class="case-body">
+      <section>
+        <h2>Что происходило</h2>
+        <p>{{ entry.context }}</p>
+      </section>
+      <section>
+        <h2>Как решили задачу</h2>
+        <p>{{ entry.decision }}</p>
+      </section>
+      <section>
+        <h2>Как проверили</h2>
+        <div>
+          <p>{{ entry.evidence }}</p>
+          <p class="scope">{{ entry.scope }}</p>
+        </div>
+      </section>
+      <p class="tools">{{ entry.tools }}</p>
     </div>
-    <section>
-      <h2>Что происходило</h2>
-      <p>{{ entry.context }}</p>
-    </section>
-    <section>
-      <h2>Какое решение приняли</h2>
-      <p>{{ entry.decision }}</p>
-    </section>
-    <section>
-      <h2>Как проверили</h2>
-      <p>{{ entry.evidence }}</p>
-      <p class="scope">{{ entry.scope }}</p>
-    </section>
-    <p class="tools">{{ entry.tools }}</p>
+    <a class="next-project" :href="`${base}work/${next.slug}/`">
+      <span><small>Следующая работа</small><strong>{{ next.title }}</strong></span>
+      <span class="next-arrow" aria-hidden="true">↗</span>
+    </a>
   </article>
 </template>
