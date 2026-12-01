@@ -32,7 +32,7 @@ lightbox.addFilter('domItemData', (item, _, link) => {
 
 useSeoMeta({
   title: 'Обо мне и мой опыт — Вадим Бычков',
-  description: 'Опыт Вадима Бычкова во frontend-разработке, сертификат Case Lab, диплом по графическому дизайну и учебные работы в Figma.',
+  description: 'Опыт Вадима Бычкова во frontend-разработке, сертификат Case Lab, диплом по графическому дизайну и учебные работы на Behance и в Figma.',
 })
 </script>
 
@@ -110,15 +110,10 @@ useSeoMeta({
       </figure>
     </section>
     <section class="about-story" aria-labelledby="design-projects-title">
-      <h2 id="design-projects-title">Учебные работы в Figma</h2>
+      <h2 id="design-projects-title">Учебные работы по дизайну</h2>
       <div>
         <p>В Яндекс Практикуме изучал типографику, композицию, цвет и работу с референсами. Здесь собраны задания курса по вёрстке статей, визуальной коммуникации и оформлению презентаций.</p>
-        <dl class="stack">
-          <div v-for="[key, title, description] in designProjects" :key="key">
-            <dt><a :href="`https://www.figma.com/design/${key}`">{{ title }} <ForwardArrow /></a></dt>
-            <dd>{{ description }}</dd>
-          </div>
-        </dl>
+        <ProjectCards :projects="designProjects" />
       </div>
     </section>
     <div class="actions">

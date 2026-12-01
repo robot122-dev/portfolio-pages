@@ -203,13 +203,77 @@ export const experience = [
   ['Диагностика и выпуск', 'Graylog, Git, GitLab, CI/CD, Docker, Linux, PHP-FPM, DevTools и Playwright.'],
 ] as const
 
-export const designProjects = [
-  ['LNJY1BmVXXYM0hubf6uSdJ', 'Добрососедство', 'Финальное задание по визуальной коммуникации'],
-  ['zx4irgGyiv9GgSOEPqdJ0V', 'Сложноструктурная статья', 'Редакционная вёрстка и типографика'],
-  ['7hgIN3OW8YU93UTmJFV1DP', 'Оформление презентации', 'Финальный проект по дизайну презентаций'],
-  ['H5eqqrCWFolYlpUQaLh9Sh', 'YoloDrinks', 'Шаблон презентации'],
-  ['8u6QFe3OkeoRnrY0j70f6a', 'Кинофестиваль', 'Шаблон проекта кинофестиваля'],
-] as const
+export type ShowcaseProject = {
+  title: string
+  description: string
+  href: string
+  source: 'Behance' | 'Figma' | 'GitHub'
+  preview?: string
+  figma?: string
+}
+
+export const designProjects: ShowcaseProject[] = [
+  {
+    title: 'Оформление для кинофестиваля',
+    description: 'Учебный проект по графическому дизайну.',
+    href: 'https://www.behance.net/gallery/172171381/oformlenie-dlja-kinofestivalja',
+    source: 'Behance',
+    figma: 'https://www.figma.com/design/8u6QFe3OkeoRnrY0j70f6a',
+  },
+  {
+    title: 'Добрососедство',
+    description: 'Финальное задание по визуальной коммуникации.',
+    href: 'https://www.figma.com/design/LNJY1BmVXXYM0hubf6uSdJ',
+    source: 'Figma',
+  },
+  {
+    title: 'Сложноструктурная статья',
+    description: 'Редакционная вёрстка и типографика.',
+    href: 'https://www.figma.com/design/zx4irgGyiv9GgSOEPqdJ0V',
+    source: 'Figma',
+  },
+  {
+    title: 'Оформление презентации',
+    description: 'Финальный проект по дизайну презентаций.',
+    href: 'https://www.figma.com/design/7hgIN3OW8YU93UTmJFV1DP',
+    source: 'Figma',
+  },
+  {
+    title: 'YoloDrinks',
+    description: 'Шаблон презентации.',
+    href: 'https://www.figma.com/design/H5eqqrCWFolYlpUQaLh9Sh',
+    source: 'Figma',
+  },
+]
+
+export const githubProjects: ShowcaseProject[] = [
+  {
+    title: 'DevFlow',
+    description: 'Адаптивный лендинг на React и Vite, созданный на производственной практике.',
+    href: 'https://github.com/robot122-dev/devflow',
+    source: 'GitHub',
+    preview: 'devflow.webp',
+  },
+  {
+    title: 'Dynamic Notch',
+    description: 'Расширение GNOME Shell на JavaScript. Заменяет верхнюю панель компактным блоком с системными индикаторами и быстрыми настройками.',
+    href: 'https://github.com/robot122-dev/gnome-shell-mac-notch',
+    source: 'GitHub',
+  },
+  {
+    title: 'Steps Gateway',
+    description: 'Приложения на Swift для iPhone и Apple Watch. Счётчик шагов объединяет данные Core Motion, HealthKit и Watch Connectivity.',
+    href: 'https://github.com/robot122-dev/steps_iphone',
+    source: 'GitHub',
+  },
+  {
+    title: 'TaskTracker Lite',
+    description: 'Учебный трекер задач на JavaScript с поиском, приоритетами и фильтрами по статусу.',
+    href: 'https://github.com/robot122-dev/tasktraker_lite',
+    source: 'GitHub',
+    preview: 'tasktraker.webp',
+  },
+]
 
 export type WorkEntry = (typeof work)[number]
 

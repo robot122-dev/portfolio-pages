@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { work, workTopics } from '../../data/portfolio'
+import { githubProjects, work, workTopics } from '../../data/portfolio'
 
 useSeoMeta({
   title: 'Архив работ — Вадим Бычков',
@@ -8,28 +8,35 @@ useSeoMeta({
 </script>
 
 <template>
-  <div class="page-heading">
-    <h1>Архив работ</h1>
-    <p>Рабочие задачи, инженерные решения и результаты, которые удалось проверить.</p>
-  </div>
-  <div class="archive">
-    <nav class="archive-nav" aria-label="Темы работ">
-      <a v-for="topic in workTopics" :key="topic.id" :href="`#${topic.id}`">{{ topic.title }} <span aria-hidden="true">↓</span></a>
-    </nav>
-    <div class="archive-groups">
-      <section v-for="topic in workTopics" :id="topic.id" :key="topic.id" class="archive-group">
-        <h2>{{ topic.title }}</h2>
-        <article v-for="entry in work.filter(item => item.topic === topic.id)" :key="entry.slug" class="archive-entry">
-          <div class="archive-result">
-            <span class="index-mark" :class="`index-mark-${entry.topic}`" aria-hidden="true"><i></i><i></i><i></i></span>
-            <strong>{{ entry.result }}</strong>
-          </div>
-          <div>
-            <h3><NuxtLink :to="`/work/${entry.slug}/`">{{ entry.title }} <ForwardArrow /></NuxtLink></h3>
-            <p>{{ entry.summary }}</p>
-          </div>
-        </article>
-      </section>
+  <div>
+    <div class="page-heading">
+      <h1>Архив работ</h1>
+      <p>Рабочие задачи, инженерные решения и результаты, которые удалось проверить.</p>
+    </div>
+    <div class="archive">
+      <nav class="archive-nav" aria-label="Темы работ">
+        <a v-for="topic in workTopics" :key="topic.id" :href="`#${topic.id}`">{{ topic.title }} <span aria-hidden="true">↓</span></a>
+        <a href="#github-projects">Проекты на GitHub <span aria-hidden="true">↓</span></a>
+      </nav>
+      <div class="archive-groups">
+        <section v-for="topic in workTopics" :id="topic.id" :key="topic.id" class="archive-group">
+          <h2>{{ topic.title }}</h2>
+          <article v-for="entry in work.filter(item => item.topic === topic.id)" :key="entry.slug" class="archive-entry">
+            <div class="archive-result">
+              <span class="index-mark" :class="`index-mark-${entry.topic}`" aria-hidden="true"><i></i><i></i><i></i></span>
+              <strong>{{ entry.result }}</strong>
+            </div>
+            <div>
+              <h3><NuxtLink :to="`/work/${entry.slug}/`">{{ entry.title }} <ForwardArrow /></NuxtLink></h3>
+              <p>{{ entry.summary }}</p>
+            </div>
+          </article>
+        </section>
+        <section id="github-projects" class="archive-group">
+          <h2>Проекты на GitHub</h2>
+          <ProjectCards :projects="githubProjects" />
+        </section>
+      </div>
     </div>
   </div>
 </template>
