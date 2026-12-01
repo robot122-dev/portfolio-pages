@@ -11,6 +11,7 @@ useSeoMeta({
 <template>
   <article class="experience-page">
     <header class="page-heading">
+      <p class="eyebrow">Вадим Бычков</p>
       <h1>Обо мне</h1>
       <p>Я Вадим Бычков, frontend-разработчик. Работаю с JavaScript и TypeScript и довожу интерфейсные сценарии до интеграции с API и серверной частью.</p>
     </header>

@@ -17,12 +17,17 @@ useSeoMeta({
 <template>
   <article class="case">
     <a class="text-link backlink" :href="`${base}work/`"><span aria-hidden="true">←</span> Архив работ</a>
-    <header class="page-heading case-heading">
-      <p class="eyebrow">{{ entry.area }}</p>
-      <h1>{{ entry.title }}</h1>
-      <p>{{ entry.summary }}</p>
-    </header>
-    <CaseFigure :entry="entry" />
+    <div class="case-opening">
+      <header class="page-heading case-heading">
+        <p class="eyebrow">{{ entry.area }}</p>
+        <h1>{{ entry.title }}</h1>
+        <div class="case-deck">
+          <p>{{ entry.summary }}</p>
+          <p class="case-result"><span>Результат</span><strong>{{ entry.result }}</strong></p>
+        </div>
+      </header>
+      <CaseFigure :entry="entry" />
+    </div>
     <div class="case-body">
       <section>
         <h2>Что происходило</h2>

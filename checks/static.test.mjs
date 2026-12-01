@@ -33,6 +33,10 @@ test('публикуются все страницы, доступные без 
       await readFile(resolve(output, target.endsWith('/') || !target ? target + 'index.html' : target))
     }
   }
+  const home = await readFile(resolve(output, 'index.html'), 'utf8')
+  assert.ok(home.includes('Масса HTML-ответа'))
+  const wordpress = await readFile(resolve(output, 'work/wordpress-performance/index.html'), 'utf8')
+  assert.match(wordpress, /<meter[^>]*value="36"[^>]*max="215"/)
   const about = await readFile(resolve(output, 'experience/index.html'), 'utf8')
   assert.ok(about.includes('href="' + base + 'case-lab-javascript.webp"'))
   assert.ok(about.includes('src="' + base + 'case-lab-javascript.webp"'))

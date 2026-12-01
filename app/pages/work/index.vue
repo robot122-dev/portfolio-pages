@@ -21,7 +21,10 @@ useSeoMeta({
       <section v-for="topic in workTopics" :id="topic.id" :key="topic.id" class="archive-group">
         <h2>{{ topic.title }}</h2>
         <article v-for="entry in work.filter(item => item.topic === topic.id)" :key="entry.slug" class="archive-entry">
-          <div class="archive-result"><span>Результат</span><strong>{{ entry.result }}</strong></div>
+          <div class="archive-result">
+            <span class="index-mark" :class="`index-mark-${entry.topic}`" aria-hidden="true"><i></i><i></i><i></i></span>
+            <strong>{{ entry.result }}</strong>
+          </div>
           <div>
             <h3><a :href="`${base}work/${entry.slug}/`">{{ entry.title }} <span aria-hidden="true">↗</span></a></h3>
             <p>{{ entry.summary }}</p>
