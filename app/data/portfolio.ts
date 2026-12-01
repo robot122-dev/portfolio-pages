@@ -198,6 +198,7 @@ export const work = [
 
 export const experience = [
   ['Frontend', 'JavaScript, TypeScript, Vue 3, Nuxt 3 и React. Состояние интерфейсов, формы, фильтры, адаптивная вёрстка, Material UI и MobX.'],
+  ['Графический и веб-дизайн', 'Figma, типографика, композиция, цвет и работа с референсами. Редакционная вёрстка, визуальная коммуникация и дизайн презентаций.'],
   ['Серверная часть и CMS', 'PHP, 1С-Битрикс, JavaScript, jQuery, HTML и SCSS. Компоненты, шаблоны, инфоблоки, обработчики событий и агенты.'],
   ['Каталоги и интеграции', 'MySQL/InnoDB, SQL, обмен с 1С, импорт XML и JSON, формы и письма для amoCRM, заказы и лиды Bitrix24.'],
   ['Диагностика и выпуск', 'Graylog, Git, GitLab, CI/CD, Docker, Linux, PHP-FPM, DevTools и Playwright.'],
