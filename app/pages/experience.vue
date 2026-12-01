@@ -32,7 +32,7 @@ lightbox.addFilter('domItemData', (item, _, link) => {
 
 useSeoMeta({
   title: 'Обо мне и мой опыт — Вадим Бычков',
-  description: 'Опыт Вадима Бычкова во frontend-разработке, сертификат Case Lab, диплом по графическому дизайну и учебные работы на Behance и в Figma.',
+  description: 'Опыт Вадима Бычкова во frontend-разработке, профессиональное образование, сертификат Case Lab, диплом по графическому дизайну и учебные работы.',
 })
 </script>
 
@@ -82,6 +82,21 @@ useSeoMeta({
         <div v-for="[area, details] in experience" :key="area">
           <dt>{{ area }}</dt>
           <dd>{{ details }}</dd>
+        </div>
+      </dl>
+    </section>
+    <section id="education" class="about-story" aria-labelledby="education-title">
+      <h2 id="education-title">Образование</h2>
+      <dl class="stack career">
+        <div>
+          <dt>Нижегородский государственный архитектурно-строительный университет</dt>
+          <dd class="career-period">Бакалавриат · учусь, планирую окончить в 2027 году</dd>
+          <dd>Информационные технологии бизнеса · Программная инженерия</dd>
+        </div>
+        <div>
+          <dt>Нижегородский радиотехнический колледж</dt>
+          <dd class="career-period">Среднее профессиональное образование · 2021</dd>
+          <dd>Программирование в компьютерных системах · техник-программист</dd>
         </div>
       </dl>
     </section>
