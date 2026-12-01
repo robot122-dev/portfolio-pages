@@ -2,17 +2,17 @@
 import { profile } from './data/portfolio'
 
 const base = useRuntimeConfig().app.baseURL
-const path = useRoute().path
-const inArchive = path === '/work' || path.startsWith('/work/')
+const route = useRoute()
+const inArchive = computed(() => route.path === '/work' || route.path.startsWith('/work/'))
 </script>
 
 <template>
   <a class="skip-link" href="#main">К содержанию</a>
   <header class="site-header wrap">
-    <a class="identity" :href="base">{{ profile.name }}</a>
+    <NuxtLink class="identity" to="/">{{ profile.name }}</NuxtLink>
     <nav aria-label="Основная навигация">
-      <a :href="`${base}work/`" :aria-current="inArchive ? 'location' : undefined">Работы</a>
-      <a :href="`${base}experience/`" :aria-current="path.startsWith('/experience') ? 'page' : undefined">Обо мне</a>
+      <NuxtLink to="/work/" :aria-current="inArchive ? 'location' : undefined">Работы</NuxtLink>
+      <NuxtLink to="/experience/" :aria-current="route.path.startsWith('/experience') ? 'page' : undefined">Обо мне</NuxtLink>
       <a href="#contact">Контакты <span aria-hidden="true">↓</span></a>
     </nav>
   </header>
@@ -35,7 +35,7 @@ const inArchive = path === '/work' || path.startsWith('/work/')
             <small>@{{ profile.telegram }}</small>
             <small class="contact-hint">Нажмите или отсканируйте QR</small>
           </span>
-          <span class="contact-arrow" aria-hidden="true">↗</span>
+          <ForwardArrow class="contact-arrow" />
         </a>
         <a :href="`mailto:${profile.email}`" class="contact-action contact-mail">
           <svg class="mail-icon" viewBox="0 0 40 40" fill="none" aria-hidden="true" focusable="false">
@@ -44,7 +44,7 @@ const inArchive = path === '/work' || path.startsWith('/work/')
             <path d="m8 28 7-6m17 6-7-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
           </svg>
           <span><strong>Отправить письмо</strong><small>{{ profile.email }}</small></span>
-          <span class="contact-arrow" aria-hidden="true">↗</span>
+          <ForwardArrow class="contact-arrow" />
         </a>
       </address>
     </div>

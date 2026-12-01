@@ -147,7 +147,8 @@ a:focus-visible { outline: 2px solid var(--rust); outline-offset: 5px; }
 }
 
 .text-link { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; font-weight: 620; color: var(--green); }
-.button span, .text-link span, .archive-entry h3 span { display: inline-block; }
+.forward-arrow { display: inline-grid; place-items: center; vertical-align: -.14em; }
+.forward-arrow svg { display: block; }
 
 .selected { padding-block: 0 clamp(2.2rem, 6vw, 5rem); border-top: 1px solid var(--rule); }
 .section-head { display: flex; gap: 1rem; justify-content: space-between; align-items: end; padding-block: 1.35rem .9rem; }
@@ -272,7 +273,7 @@ a:focus-visible { outline: 2px solid var(--rust); outline-offset: 5px; }
 .archive-entry h3 { font-size: clamp(1.35rem, 2.7vw, 2.25rem); line-height: 1.13; letter-spacing: -.027em; }
 .archive-entry h3 a { text-decoration: none; }
 .archive-entry h3 a:hover { text-decoration: underline; }
-.archive-entry h3 span { font: .9rem var(--mono); color: var(--green); }
+.archive-entry h3 .forward-arrow { color: var(--green); }
 .archive-entry p { color: var(--muted); margin-top: .45rem; max-width: 55ch; }
 .archive-result { display: grid; align-content: start; gap: .3rem; }
 .archive-result span { font: .73rem var(--mono); color: var(--muted); }
@@ -315,7 +316,7 @@ a:focus-visible { outline: 2px solid var(--rust); outline-offset: 5px; }
 .next-project small, .next-project strong { display: block; }
 .next-project small { font: .8rem var(--mono); color: var(--muted); margin-bottom: .2rem; }
 .next-project strong { font: clamp(1.45rem, 3vw, 2.4rem)/1.15 var(--serif); }
-.next-arrow { font: 1.3rem var(--mono); }
+.next-arrow svg { width: 1.2rem; height: 1.2rem; }
 
 .contact { background: var(--deep); color: var(--white); }
 .contact-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .85fr); gap: clamp(1.2rem, 6vw, 5rem); padding-block: clamp(2rem, 5vw, 4rem); }
@@ -336,7 +337,7 @@ a:focus-visible { outline: 2px solid var(--rust); outline-offset: 5px; }
 .contact-action small { color: #d6e3cc; overflow-wrap: anywhere; }
 .contact-action:hover { background: #344d3c; }
 .contact-action:focus-visible { outline-color: var(--pale); }
-.contact-arrow { border-radius: 50%; width: 2rem; height: 2rem; flex: 0 0 2rem; display: grid; place-items: center; background: var(--pale); color: var(--deep); font: 1rem var(--mono); }
+.contact-arrow { border-radius: 50%; width: 2rem; height: 2rem; flex: 0 0 2rem; display: grid; place-items: center; background: var(--pale); color: var(--deep); }
 
 .figure-baumech-configurator {
   --panel: var(--deep);
@@ -427,14 +428,17 @@ a:focus-visible { outline: 2px solid var(--rust); outline-offset: 5px; }
   @view-transition { navigation: auto; }
   ::view-transition-old(root) { animation: 150ms ease-in both page-out; }
   ::view-transition-new(root) { animation: 245ms cubic-bezier(.2,.74,.26,1) both page-in; }
+  .page-enter-active, .page-leave-active { transition: opacity 180ms ease, transform 180ms ease; }
+  .page-enter-from { opacity: 0; transform: translateY(.6rem); }
+  .page-leave-to { opacity: 0; transform: translateY(-.2rem); }
+
   @keyframes page-out { to { opacity: 0; translate: 0 -.2rem; } }
   @keyframes page-in { from { opacity: .35; translate: 0 .65rem; } to { opacity: 1; translate: 0 0; } }
 
   .button, .contact-action, .archive-nav a, .next-project { transition: background-color 180ms ease, transform 160ms ease; }
-  .button span, .text-link span, .contact-arrow, .next-arrow, .mail-fold, .site-header nav a::after { transition: transform 220ms cubic-bezier(.18,.72,.29,1); }
-  .button:is(:hover,:focus-visible) span, .text-link:is(:hover,:focus-visible) span { transform: translateX(.2rem); }
+  .forward-arrow svg, .mail-fold, .site-header nav a::after { transition: transform 220ms cubic-bezier(.18,.72,.29,1); }
+  a:is(:hover,:focus-visible) .forward-arrow svg { transform: translateX(2px); }
   .button:active, .contact-action:active { transform: translateY(2px); }
-  .contact-action:is(:hover,:focus-visible) .contact-arrow, .next-project:is(:hover,:focus-visible) .next-arrow { transform: translate(.18rem,-.18rem); }
   .contact-mail:is(:hover,:focus-visible) .mail-fold { transform: translateY(-1.5px); }
   .hero-portrait img { animation: portrait-in 580ms cubic-bezier(.19,.74,.25,1) both; }
   @keyframes portrait-in { from { opacity: .55; transform: translateY(.65rem); } to { opacity: 1; transform: translateY(0); } }
@@ -505,7 +509,7 @@ a:focus-visible { outline: 2px solid var(--rust); outline-offset: 5px; }
 }
 .site-header nav a:is([aria-current], :hover, :focus-visible)::after { transform: scaleX(1); }
 
-.button > span[aria-hidden] {
+.button > .forward-arrow {
   display: inline-grid;
   place-items: center;
   flex: 0 0 1.55rem;
@@ -516,7 +520,7 @@ a:focus-visible { outline: 2px solid var(--rust); outline-offset: 5px; }
   background: var(--pale);
   color: var(--deep);
 }
-.button-outline > span[aria-hidden] { border: 1px solid var(--sage); background: var(--paper); }
+.button-outline > .forward-arrow { border: 1px solid var(--sage); background: var(--paper); }
 .button-primary:active { background: var(--ink); }
 .button-outline:active { background: var(--pale); }
 
@@ -616,5 +620,5 @@ a:focus-visible { outline: 2px solid var(--rust); outline-offset: 5px; }
   .contact-action { gap: .65rem; padding: .75rem; }
   .contact-telegram img { width: 4.4rem; height: 4.4rem; }
   .mail-icon { width: 2.7rem; height: 2.7rem; }
-  .contact-arrow { width: 1.75rem; height: 1.75rem; font-size: .86rem; }
+  .contact-arrow { width: 1.75rem; height: 1.75rem; }
 }

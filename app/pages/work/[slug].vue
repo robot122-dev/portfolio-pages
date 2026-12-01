@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { work } from '../../data/portfolio'
 
-const base = useRuntimeConfig().app.baseURL
+definePageMeta({ key: route => route.path })
+
 const slug = useRoute().params.slug
 const index = work.findIndex(item => item.slug === slug)
 const entry = work[index]
@@ -16,7 +17,7 @@ useSeoMeta({
 
 <template>
   <article class="case">
-    <a class="text-link backlink" :href="`${base}work/`"><span aria-hidden="true">←</span> Архив работ</a>
+    <NuxtLink class="text-link backlink" to="/work/"><span aria-hidden="true">←</span> Архив работ</NuxtLink>
     <div class="case-opening">
       <header class="page-heading case-heading">
         <p class="eyebrow">{{ entry.area }}</p>
@@ -46,9 +47,9 @@ useSeoMeta({
       </section>
       <p class="tools">{{ entry.tools }}</p>
     </div>
-    <a class="next-project" :href="`${base}work/${next.slug}/`">
+    <NuxtLink class="next-project" :to="`/work/${next.slug}/`">
       <span><small>Следующая работа</small><strong>{{ next.title }}</strong></span>
-      <span class="next-arrow" aria-hidden="true">↗</span>
-    </a>
+      <ForwardArrow class="next-arrow" />
+    </NuxtLink>
   </article>
 </template>

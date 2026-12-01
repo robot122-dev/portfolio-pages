@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { work, workTopics } from '../../data/portfolio'
 
-const base = useRuntimeConfig().app.baseURL
 useSeoMeta({
   title: 'Архив работ — Вадим Бычков',
   description: 'Кейсы о Vue и Nuxt, конфигураторах, работе с каталогами, производительности и серверной проверке заявок.',
@@ -26,7 +25,7 @@ useSeoMeta({
             <strong>{{ entry.result }}</strong>
           </div>
           <div>
-            <h3><a :href="`${base}work/${entry.slug}/`">{{ entry.title }} <span aria-hidden="true">↗</span></a></h3>
+            <h3><NuxtLink :to="`/work/${entry.slug}/`">{{ entry.title }} <ForwardArrow /></NuxtLink></h3>
             <p>{{ entry.summary }}</p>
           </div>
         </article>

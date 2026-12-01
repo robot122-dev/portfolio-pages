@@ -1,5 +1,4 @@
 <script setup lang="ts">
-const base = useRuntimeConfig().app.baseURL
 useSeoMeta({ title: 'Страница не найдена — Вадим Бычков', robots: 'noindex' })
 </script>
 
@@ -9,8 +8,8 @@ useSeoMeta({ title: 'Страница не найдена — Вадим Быч�
     <h1>Страница не найдена</h1>
     <p>Выберите работу в архиве или вернитесь на главную.</p>
     <div class="actions">
-      <a class="button button-primary" :href="`${base}work/`">Открыть архив</a>
-      <a class="button button-outline" :href="base">На главную</a>
+      <NuxtLink class="button button-primary" to="/work/">Открыть архив</NuxtLink>
+      <NuxtLink class="button button-outline" to="/">На главную</NuxtLink>
     </div>
   </section>
 </template>

@@ -63,14 +63,14 @@ useSeoMeta({
       <figure class="certificate">
         <a :href="`${base}case-lab-javascript.webp`" target="_blank" rel="noopener" aria-label="Открыть сертификат Case Lab по JavaScript в новой вкладке">
           <img :src="`${base}case-lab-javascript.webp`" alt="Сертификат Вадима Бычкова о завершении IT-марафона Case Lab по JavaScript" width="1536" height="1152" loading="lazy" decoding="async">
-          <span class="text-link">Открыть в полном размере <span aria-hidden="true">↗</span></span>
+          <span class="text-link">Открыть в полном размере <ForwardArrow /></span>
         </a>
         <figcaption>IT-марафон Case Lab · JavaScript · сентябрь — декабрь 2024. Сертификат выдан 16 декабря 2024 года.</figcaption>
       </figure>
     </section>
     <div class="actions">
-      <a class="button button-outline" :href="profile.github">Мой GitHub <span aria-hidden="true">↗</span></a>
-      <a class="button button-primary" :href="`${base}work/`">Посмотреть работы <span aria-hidden="true">↗</span></a>
+      <a class="button button-outline" :href="profile.github">Мой GitHub <ForwardArrow /></a>
+      <NuxtLink class="button button-primary" to="/work/">Посмотреть работы <ForwardArrow /></NuxtLink>
     </div>
   </article>
 </template>

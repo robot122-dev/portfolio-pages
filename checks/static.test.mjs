@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto'
 import assert from 'node:assert/strict'
 import { readFile, readdir } from 'node:fs/promises'
 import { resolve } from 'node:path'
@@ -19,12 +20,25 @@ const pages = {
   '404.html': 'Страница не найдена',
 }
 
-test('публикуются все страницы, доступные без клиентских скриптов', async () => {
+test('публикуются HTML, клиентская навигация и политика скриптов для всех страниц', async () => {
   await readFile(resolve(output, '.nojekyll'))
   for (const [file, snippet] of Object.entries(pages)) {
     const html = await readFile(resolve(output, file), 'utf8')
     assert.ok(html.includes(snippet), file)
-    assert.doesNotMatch(html, /<script\b/i, file)
+    const csp = html.match(/<meta http-equiv="Content-Security-Policy" content="([^"]+)">/)
+    assert.ok(csp, file)
+    assert.doesNotMatch(csp[1], /unsafe-inline|unsafe-eval/, file)
+    if (file === '404.html') {
+      assert.doesNotMatch(html, /<script\b/i, file)
+    } else {
+      assert.match(html, /<script\b[^>]*type="module"[^>]*src="/i, file)
+      assert.ok(csp.index < html.indexOf('<script'), file)
+      for (const [, attrs, body] of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
+        if (/\bsrc=|type="application\/json"/i.test(attrs)) continue
+        const hash = createHash('sha256').update(body).digest('base64')
+        assert.ok(csp[1].includes(`'sha256-${hash}'`), file)
+      }
+    }
     assert.doesNotMatch(html, /\b(?:GGC|AIC|PVC|AMRC)-\d+\b|origin\/master|\/home\/vadim/i, file)
 
     for (const [, url] of html.matchAll(/(?:href|src)="(\/[^"]*)"/g)) {
