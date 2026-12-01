@@ -5,21 +5,47 @@ const base = useRuntimeConfig().app.baseURL
 const mark = `${base}monogram.svg`
 const route = useRoute()
 const inArchive = computed(() => route.path === '/work' || route.path.startsWith('/work/'))
+const navigation = useTemplateRef<HTMLDetailsElement>('navigation')
+const menuToggle = useTemplateRef<HTMLElement>('menuToggle')
+
+function closeMenu() {
+  if (!navigation.value?.open) return
+  if (navigation.value.contains(document.activeElement)) menuToggle.value?.focus()
+  navigation.value.open = false
+}
+
+function dismissMenu(event: PointerEvent) {
+  if (event.target instanceof Node && !navigation.value?.contains(event.target)) closeMenu()
+}
+
+watch(() => route.fullPath, closeMenu)
+onMounted(() => document.addEventListener('pointerdown', dismissMenu))
+onUnmounted(() => document.removeEventListener('pointerdown', dismissMenu))
 
 useHead({ link: [{ rel: 'icon', type: 'image/svg+xml', href: mark }] })
 </script>
 
 <template>
   <a class="skip-link" href="#main">К содержанию</a>
-  <header class="site-header wrap">
-    <NuxtLink class="identity" to="/" aria-label="На главную">
-      <img :src="mark" alt="" width="40" height="40">
-    </NuxtLink>
-    <nav aria-label="Основная навигация">
-      <NuxtLink to="/work/" :aria-current="inArchive ? 'location' : undefined">Работы</NuxtLink>
-      <NuxtLink to="/experience/" :aria-current="route.path.startsWith('/experience') ? 'page' : undefined">Обо мне</NuxtLink>
-      <a href="#contact">Контакты <span aria-hidden="true">↓</span></a>
-    </nav>
+  <header class="site-header">
+    <div class="header-inner wrap">
+      <NuxtLink class="identity" to="/" aria-label="На главную" @click="closeMenu">
+        <img :src="mark" alt="" width="40" height="40">
+      </NuxtLink>
+      <details ref="navigation" class="header-menu" @keydown.esc="closeMenu">
+        <summary ref="menuToggle" aria-label="Меню">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+            <path class="menu-bars" d="M4 6h16M4 12h16M4 18h16" />
+            <path class="menu-cross" d="m6 6 12 12M18 6 6 18" />
+          </svg>
+        </summary>
+        <nav aria-label="Основная навигация">
+          <NuxtLink to="/work/" :aria-current="inArchive ? 'location' : undefined" @click="closeMenu">Работы</NuxtLink>
+          <NuxtLink to="/experience/" :aria-current="route.path.startsWith('/experience') ? 'page' : undefined" @click="closeMenu">Обо мне</NuxtLink>
+          <a href="#contact" @click="closeMenu">Контакты <span aria-hidden="true">↓</span></a>
+        </nav>
+      </details>
+    </div>
   </header>
 
   <main id="main" class="wrap" tabindex="-1">
