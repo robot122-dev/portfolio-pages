@@ -57,5 +57,7 @@ test('публикуются HTML, клиентская навигация и п
   const about = await readFile(resolve(output, 'experience/index.html'), 'utf8')
   assert.ok(about.includes('href="' + base + 'case-lab-javascript.webp"'))
   assert.ok(about.includes('src="' + base + 'case-lab-javascript.webp"'))
+  assert.match(about, /yandex-design-diploma-1\.webp" data-pswp-width="2100" data-pswp-height="1485"/)
+  assert.match(about, /yandex-design-diploma-2\.webp" data-pswp-width="2100" data-pswp-height="1485"/)
   assert.deepEqual((await readdir(output, { recursive: true })).filter(file => /(?:^|\/)(?:admin|api)(?:\/|$)/.test(file)), [])
 })

@@ -1,15 +1,43 @@
 <script setup lang="ts">
+import PhotoSwipeLightbox from 'photoswipe/lightbox'
+import 'photoswipe/style.css'
 import { experience, profile } from '../data/portfolio'
 
 const base = useRuntimeConfig().app.baseURL
+const page = useTemplateRef('page')
+const lightbox = new PhotoSwipeLightbox({
+  children: 'a',
+  pswpModule: () => import('photoswipe'),
+  showHideAnimationType: 'fade',
+  closeTitle: 'Закрыть просмотр',
+  zoomTitle: 'Изменить масштаб',
+  arrowPrevTitle: 'Предыдущая страница',
+  arrowNextTitle: 'Следующая страница',
+  errorMsg: 'Не удалось загрузить изображение',
+})
+
+onMounted(() => {
+  lightbox.options.gallery = page.value?.querySelectorAll<HTMLElement>('.certificate')
+  lightbox.init()
+})
+onBeforeUnmount(() => lightbox.destroy())
+lightbox.on('afterInit', () => {
+  lightbox.pswp?.element?.setAttribute('aria-label', 'Просмотр документа')
+  lightbox.pswp?.element?.setAttribute('aria-modal', 'true')
+})
+lightbox.addFilter('domItemData', (item, _, link) => {
+  item.alt ||= link.getAttribute('aria-label') || ''
+  return item
+})
+
 useSeoMeta({
   title: 'Обо мне и мой опыт — Вадим Бычков',
-  description: 'Опыт Вадима Бычкова в frontend-разработке на Vue 3, Nuxt 3 и React. Рабочий стек и сертификат Case Lab по JavaScript.',
+  description: 'Опыт Вадима Бычкова в frontend-разработке, сертификат Case Lab по JavaScript и диплом Яндекс Практикума по графическому дизайну.',
 })
 </script>
 
 <template>
-  <article class="experience-page">
+  <article ref="page" class="experience-page">
     <header class="page-heading">
       <p class="eyebrow">Вадим Бычков</p>
       <h1>Обо мне</h1>
@@ -61,11 +89,24 @@ useSeoMeta({
     <section class="about-story" aria-labelledby="certificate-title">
       <h2 id="certificate-title">Сертификат</h2>
       <figure class="certificate">
-        <a :href="`${base}case-lab-javascript.webp`" target="_blank" rel="noopener" aria-label="Открыть сертификат Case Lab по JavaScript в новой вкладке">
+        <a :href="`${base}case-lab-javascript.webp`" data-pswp-width="1536" data-pswp-height="1152" aria-label="Посмотреть сертификат Case Lab по JavaScript">
           <img :src="`${base}case-lab-javascript.webp`" alt="Сертификат Вадима Бычкова о завершении IT-марафона Case Lab по JavaScript" width="1536" height="1152" loading="lazy" decoding="async">
-          <span class="text-link">Открыть в полном размере <ForwardArrow /></span>
+          <span class="text-link">Посмотреть сертификат <ForwardArrow /></span>
         </a>
         <figcaption>IT-марафон Case Lab · JavaScript · сентябрь — декабрь 2024. Сертификат выдан 16 декабря 2024 года.</figcaption>
+      </figure>
+    </section>
+    <section class="about-story" aria-labelledby="diploma-title">
+      <h2 id="diploma-title">Диплом по дизайну</h2>
+      <figure class="certificate">
+        <a :href="`${base}yandex-design-diploma-1.webp`" data-pswp-width="2100" data-pswp-height="1485" aria-label="Посмотреть диплом Яндекс Практикума по графическому дизайну">
+          <img :src="`${base}yandex-design-diploma-1.webp`" alt="Обложка диплома Яндекс Практикума по графическому дизайну" width="2100" height="1485" loading="lazy" decoding="async">
+          <span class="text-link">Посмотреть диплом <ForwardArrow /></span>
+        </a>
+        <a :href="`${base}yandex-design-diploma-2.webp`" data-pswp-width="2100" data-pswp-height="1485" aria-label="Программа обучения и отметки о зачётах на второй странице диплома">
+          <span class="text-link">Программа обучения <ForwardArrow /></span>
+        </a>
+        <figcaption>Яндекс Практикум · «Графический дизайнер и основы фриланса» · 256 часов · 4 сентября 2023 года.</figcaption>
       </figure>
     </section>
     <div class="actions">
