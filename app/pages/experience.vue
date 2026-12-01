@@ -39,9 +39,8 @@ useSeoMeta({
 <template>
   <article ref="page" class="experience-page">
     <header class="page-heading">
-      <p class="eyebrow">Вадим Бычков</p>
       <h1>Обо мне</h1>
-      <p>Я Вадим Бычков, frontend-разработчик. Работаю с JavaScript и TypeScript и довожу интерфейсные сценарии до интеграции с API и серверной частью.</p>
+      <p>Разрабатываю интерфейсы на JavaScript и TypeScript и довожу их до интеграции с API и серверной частью.</p>
     </header>
     <section class="about-story" aria-labelledby="about-story-title">
       <h2 id="about-story-title">Какие задачи беру</h2>
@@ -90,7 +89,7 @@ useSeoMeta({
       <h2 id="certificate-title">Сертификат</h2>
       <figure class="certificate">
         <a :href="`${base}case-lab-javascript.webp`" data-pswp-width="1536" data-pswp-height="1152" aria-label="Посмотреть сертификат Case Lab по JavaScript">
-          <img :src="`${base}case-lab-javascript.webp`" alt="Сертификат Вадима Бычкова о завершении IT-марафона Case Lab по JavaScript" width="1536" height="1152" loading="lazy" decoding="async">
+          <img :src="`${base}case-lab-javascript.webp`" alt="Сертификат о завершении IT-марафона Case Lab по JavaScript" width="1536" height="1152" loading="lazy" decoding="async">
           <span class="text-link">Посмотреть сертификат <ForwardArrow /></span>
         </a>
         <figcaption>IT-марафон Case Lab · JavaScript · сентябрь — декабрь 2024. Сертификат выдан 16 декабря 2024 года.</figcaption>

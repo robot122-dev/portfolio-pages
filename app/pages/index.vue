@@ -22,7 +22,7 @@ useSeoMeta({
         </div>
       </div>
       <div class="hero-portrait">
-        <img :src="`${base}portrait.webp`" alt="Портрет Вадима Бычкова" width="700" height="700" fetchpriority="high" decoding="async">
+        <img :src="`${base}portrait.webp`" alt="Портрет автора" width="700" height="700" fetchpriority="high" decoding="async">
       </div>
     </section>
 

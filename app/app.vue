@@ -2,14 +2,19 @@
 import { profile } from './data/portfolio'
 
 const base = useRuntimeConfig().app.baseURL
+const mark = `${base}monogram.svg`
 const route = useRoute()
 const inArchive = computed(() => route.path === '/work' || route.path.startsWith('/work/'))
+
+useHead({ link: [{ rel: 'icon', type: 'image/svg+xml', href: mark }] })
 </script>
 
 <template>
   <a class="skip-link" href="#main">К содержанию</a>
   <header class="site-header wrap">
-    <NuxtLink class="identity" to="/">{{ profile.name }}</NuxtLink>
+    <NuxtLink class="identity" to="/" aria-label="На главную">
+      <img :src="mark" alt="" width="40" height="40">
+    </NuxtLink>
     <nav aria-label="Основная навигация">
       <NuxtLink to="/work/" :aria-current="inArchive ? 'location' : undefined">Работы</NuxtLink>
       <NuxtLink to="/experience/" :aria-current="route.path.startsWith('/experience') ? 'page' : undefined">Обо мне</NuxtLink>
