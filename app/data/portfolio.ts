@@ -203,6 +203,14 @@ export const experience = [
   ['Диагностика и выпуск', 'Graylog, Git, GitLab, CI/CD, Docker, Linux, PHP-FPM, DevTools и Playwright.'],
 ] as const
 
+export const designProjects = [
+  ['LNJY1BmVXXYM0hubf6uSdJ', 'Добрососедство', 'Финальное задание по визуальной коммуникации'],
+  ['zx4irgGyiv9GgSOEPqdJ0V', 'Сложноструктурная статья', 'Редакционная вёрстка и типографика'],
+  ['7hgIN3OW8YU93UTmJFV1DP', 'Оформление презентации', 'Финальный проект по дизайну презентаций'],
+  ['H5eqqrCWFolYlpUQaLh9Sh', 'YoloDrinks', 'Шаблон презентации'],
+  ['8u6QFe3OkeoRnrY0j70f6a', 'Кинофестиваль', 'Шаблон проекта кинофестиваля'],
+] as const
+
 export type WorkEntry = (typeof work)[number]
 
 export const workTopics = [

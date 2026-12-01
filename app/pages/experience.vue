@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import PhotoSwipeLightbox from 'photoswipe/lightbox'
 import 'photoswipe/style.css'
-import { experience, profile } from '../data/portfolio'
+import { designProjects, experience, profile } from '../data/portfolio'
 
 const base = useRuntimeConfig().app.baseURL
 const page = useTemplateRef('page')
@@ -32,7 +32,7 @@ lightbox.addFilter('domItemData', (item, _, link) => {
 
 useSeoMeta({
   title: 'Обо мне и мой опыт — Вадим Бычков',
-  description: 'Опыт Вадима Бычкова в frontend-разработке, сертификат Case Lab по JavaScript и диплом Яндекс Практикума по графическому дизайну.',
+  description: 'Опыт Вадима Бычкова во frontend-разработке, сертификат Case Lab, диплом по графическому дизайну и учебные работы в Figma.',
 })
 </script>
 
@@ -108,6 +108,18 @@ useSeoMeta({
         </a>
         <figcaption>Яндекс Практикум · «Графический дизайнер и основы фриланса» · 256 часов · 4 сентября 2023 года.</figcaption>
       </figure>
+    </section>
+    <section class="about-story" aria-labelledby="design-projects-title">
+      <h2 id="design-projects-title">Учебные работы в Figma</h2>
+      <div>
+        <p>В Яндекс Практикуме изучал типографику, композицию, цвет и работу с референсами. Здесь собраны задания курса по вёрстке статей, визуальной коммуникации и оформлению презентаций.</p>
+        <dl class="stack">
+          <div v-for="[key, title, description] in designProjects" :key="key">
+            <dt><a :href="`https://www.figma.com/design/${key}`">{{ title }} <ForwardArrow /></a></dt>
+            <dd>{{ description }}</dd>
+          </div>
+        </dl>
+      </div>
     </section>
     <div class="actions">
       <a class="button button-outline" :href="profile.github">Мой GitHub <ForwardArrow /></a>
