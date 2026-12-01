@@ -50,7 +50,7 @@ test('публикуются HTML, клиентская навигация и п
   const home = await readFile(resolve(output, 'index.html'), 'utf8')
   assert.ok(home.includes('Масса HTML-ответа'))
   assert.match(home, /class="reading-progress" aria-hidden="true"/)
-  assert.match(home, /href="https:\/\/t\.me\/blackblonde" class="contact-action contact-telegram"[\s\S]*?telegram-qr\.png/)
+  assert.match(home, /href="https:\/\/t\.me\/blackblonde" class="contact-action contact-telegram"[\s\S]*?telegram-qr\.svg" alt="" width="84" height="84"/)
   assert.match(home, /href="mailto:iam@vadim4ndreevich\.ru"[\s\S]*?class="mail-icon"/)
   const wordpress = await readFile(resolve(output, 'work/wordpress-performance/index.html'), 'utf8')
   assert.match(wordpress, /<meter[^>]*value="36"[^>]*max="215"/)

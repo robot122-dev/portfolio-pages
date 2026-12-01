@@ -320,25 +320,39 @@ a:focus-visible { outline: 2px solid var(--rust); outline-offset: 5px; }
 .next-arrow svg { width: 1.2rem; height: 1.2rem; }
 
 .contact { background: var(--deep); color: var(--white); }
-.contact-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .85fr); gap: clamp(1.2rem, 6vw, 5rem); padding-block: clamp(2rem, 5vw, 4rem); }
-.contact h2 { font-size: clamp(2.3rem, 5vw, 4.5rem); letter-spacing: -.055em; }
+.contact-inner {
+  --contact-padding: clamp(1.25rem, 4vw, 3rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .85fr);
+  align-items: center;
+  gap: clamp(1rem, 4vw, 3rem);
+  padding-block: var(--contact-padding);
+}
+.contact h2 { font-size: clamp(1.95rem, 4.5vw, 3.7rem); letter-spacing: -.055em; }
 .contact-copy p { color: #d6e3cc; margin-top: .7rem; max-width: 45ch; }
-.contact-links { font-style: normal; display: grid; gap: .5rem; align-content: start; }
+.contact-links { font-style: normal; border-block: 1px solid #819682; }
 .contact-action {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  gap: .9rem;
+  gap: .65rem;
   text-decoration: none;
-  border: 1px solid #819682;
-  padding: .68rem .95rem;
-  min-height: 3.85rem;
+  padding: .35rem .5rem;
+  min-height: 3rem;
 }
+.contact-action + .contact-action { border-top: 1px solid #819682; }
 .contact-action strong, .contact-action small { display: block; }
 .contact-action small { color: #d6e3cc; overflow-wrap: anywhere; }
 .contact-action:hover { background: #344d3c; }
 .contact-action:focus-visible { outline-color: var(--pale); }
-.contact-arrow { border-radius: 50%; width: 2rem; height: 2rem; flex: 0 0 2rem; display: grid; place-items: center; background: var(--pale); color: var(--deep); }
+.contact-telegram img { display: block; width: 5.25rem; height: auto; aspect-ratio: 1; border-radius: .25rem; }
+.mail-icon { width: 2rem; height: 2rem; color: var(--pale); }
+.contact-action:active { background: #405b45; }
+
+@media (max-width: 45rem) {
+  .contact-inner { grid-template-columns: minmax(0, 1fr); }
+  .contact-copy p { margin-top: .4rem; }
+}
 
 .figure-baumech-configurator {
   --panel: var(--deep);
@@ -481,7 +495,7 @@ a:focus-visible { outline: 2px solid var(--rust); outline-offset: 5px; }
   .site-header { min-height: 3.65rem; }
   .site-header a { font-size: .81rem; }
   .site-header nav { gap: 0 .64rem; }
-  .hero, .home-about, .about-story, .case-body section, .contact-inner { grid-template-columns: minmax(0, 1fr); }
+  .hero, .home-about, .about-story, .case-body section { grid-template-columns: minmax(0, 1fr); }
   .hero { padding-block: 1.9rem 1.55rem; }
   .hero h1 { font-size: clamp(3.6rem, 16vw, 5.5rem); letter-spacing: -.055em; }
   .section-head { padding-block: .9rem .65rem; }
@@ -529,18 +543,6 @@ a:focus-visible { outline: 2px solid var(--rust); outline-offset: 5px; }
 .text-link:is(:hover, :focus-visible) { text-decoration-color: currentColor; }
 .archive-nav a:is(:hover, :focus-visible) { background: var(--pale); }
 .next-project:is(:hover, :focus-visible) { background: #ccdcb3; }
-
-.contact-telegram { border-color: #b8c8a9; background: #2b4637; }
-.contact-telegram img {
-  display: block;
-  width: 5.75rem;
-  height: 5.75rem;
-  background: #fff;
-  image-rendering: pixelated;
-}
-.contact-action .contact-hint { margin-top: .25rem; font-size: .72rem; }
-.mail-icon { width: 3rem; height: 3rem; color: var(--pale); }
-.contact-action:active { background: #405b45; }
 
 .reading-progress { display: none; }
 
@@ -599,7 +601,7 @@ a:focus-visible { outline: 2px solid var(--rust); outline-offset: 5px; }
     transform-origin: top left;
   }
   .duck-foot-far { --stride: -1; }
-  .contact-inner { padding-bottom: calc(clamp(2rem, 5vw, 4rem) + 1.45rem + env(safe-area-inset-bottom)); }
+  .contact-inner { padding-bottom: calc(var(--contact-padding) + 1.45rem + env(safe-area-inset-bottom)); }
 
   @keyframes reading-visible { from, to { visibility: visible; } }
   @keyframes reading-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
@@ -615,13 +617,6 @@ a:focus-visible { outline: 2px solid var(--rust); outline-offset: 5px; }
       50% { rotate: calc(24deg * var(--stride, 1)); }
     }
   }
-}
-
-@media (max-width: 36rem) {
-  .contact-action { gap: .65rem; padding: .75rem; }
-  .contact-telegram img { width: 4.4rem; height: 4.4rem; }
-  .mail-icon { width: 2.7rem; height: 2.7rem; }
-  .contact-arrow { width: 1.75rem; height: 1.75rem; }
 }
 
 .showcase {

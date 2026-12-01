@@ -30,26 +30,23 @@ useHead({ link: [{ rel: 'icon', type: 'image/svg+xml', href: mark }] })
     <div class="wrap contact-inner">
       <div class="contact-copy">
         <h2>Связаться со мной</h2>
-        <p>Если нужно доработать интерфейс, подключить API или разобраться со сбоем, расскажите о задаче и ожидаемом результате.</p>
+        <p>Расскажите о задаче и ожидаемом результате.</p>
       </div>
       <address class="contact-links">
         <a :href="`https://t.me/${profile.telegram}`" class="contact-action contact-telegram">
-          <img :src="`${base}telegram-qr.png`" alt="" width="92" height="92" loading="lazy">
           <span>
-            <strong>Написать в Telegram</strong>
+            <strong>Telegram</strong>
             <small>@{{ profile.telegram }}</small>
-            <small class="contact-hint">Нажмите или отсканируйте QR</small>
           </span>
-          <ForwardArrow class="contact-arrow" />
+          <img :src="`${base}telegram-qr.svg`" alt="" width="84" height="84" loading="lazy">
         </a>
         <a :href="`mailto:${profile.email}`" class="contact-action contact-mail">
+          <span><strong>Почта</strong><small>{{ profile.email }}</small></span>
           <svg class="mail-icon" viewBox="0 0 40 40" fill="none" aria-hidden="true" focusable="false">
             <rect x="6" y="10" width="28" height="20" rx="3" fill="currentColor" fill-opacity=".13" stroke="currentColor" stroke-width="1.7"/>
             <path class="mail-fold" d="m8 12 10 8a3 3 0 0 0 4 0l10-8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
             <path d="m8 28 7-6m17 6-7-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
           </svg>
-          <span><strong>Отправить письмо</strong><small>{{ profile.email }}</small></span>
-          <ForwardArrow class="contact-arrow" />
         </a>
       </address>
     </div>
