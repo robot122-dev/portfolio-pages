@@ -260,12 +260,14 @@ export const githubProjects: ShowcaseProject[] = [
     description: 'Расширение GNOME Shell на JavaScript. Заменяет верхнюю панель компактным блоком с системными индикаторами и быстрыми настройками.',
     href: 'https://github.com/robot122-dev/gnome-shell-mac-notch',
     source: 'GitHub',
+    preview: 'dynamic-notch.webp',
   },
   {
     title: 'Steps Gateway',
     description: 'Приложения на Swift для iPhone и Apple Watch. Счётчик шагов объединяет данные Core Motion, HealthKit и Watch Connectivity.',
     href: 'https://github.com/robot122-dev/steps_iphone',
     source: 'GitHub',
+    preview: 'steps-gateway.webp',
   },
   {
     title: 'TaskTracker Lite',
