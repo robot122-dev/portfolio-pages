@@ -7,7 +7,7 @@
 
 Портфолио frontend-разработчика с архивом рабочих кейсов, открытыми проектами и учебными работами по дизайну.
 
-[Открыть сайт](https://robot122-dev.github.io/portfolio-pages/) · [Архив работ](https://robot122-dev.github.io/portfolio-pages/work/) · [Опыт и дизайн](https://robot122-dev.github.io/portfolio-pages/experience/)
+[Открыть сайт](https://vadimandreevich.ru/) · [Архив работ](https://vadimandreevich.ru/work/) · [Опыт и дизайн](https://vadimandreevich.ru/experience/)
 
 ## Рабочие кейсы
 
@@ -16,9 +16,9 @@
   <img src="docs/readme/case-results.gif" width="840" alt="HTML-ответ WordPress: 215 и 36 КБ. Раскрытие описания: медианы 100 и 124 мс. Конфигуратор BAUMECH: пять шагов до заявки.">
 </picture>
 
-- [WordPress](https://robot122-dev.github.io/portfolio-pages/work/wordpress-performance/) — HTML-ответ в замере сократился с **215 до 36 КБ** после включения gzip.
-- [Мобильная карточка товара](https://robot122-dev.github.io/portfolio-pages/work/mobile-details/) — медиана раскрытия **100 мс** у текущей версии и **124 мс** без анимации на одном стенде.
-- [Конфигуратор BAUMECH](https://robot122-dev.github.io/portfolio-pages/work/baumech-configurator/) — **5 шагов** от подбора совместимой техники до расчёта стоимости, PDF и заявки.
+- [WordPress](https://vadimandreevich.ru/work/wordpress-performance/) — HTML-ответ в замере сократился с **215 до 36 КБ** после включения gzip.
+- [Мобильная карточка товара](https://vadimandreevich.ru/work/mobile-details/) — медиана раскрытия **100 мс** у текущей версии и **124 мс** без анимации на одном стенде.
+- [Конфигуратор BAUMECH](https://vadimandreevich.ru/work/baumech-configurator/) — **5 шагов** от подбора совместимой техники до расчёта стоимости, PDF и заявки.
 
 ## Как устроен сайт
 

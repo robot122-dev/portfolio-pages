@@ -60,6 +60,8 @@ test('публикуются HTML, клиентская навигация и п
   }
   const sitemap = await readFile(resolve(output, 'sitemap.xml'), 'utf8')
   assert.deepEqual([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1]).sort(), indexableUrls.sort())
+  const robots = await readFile(resolve(output, 'robots.txt'), 'utf8')
+  assert.equal(robots, `User-agent: *\nAllow: /\nSitemap: ${new URL(base + 'sitemap.xml', origin).href}\n`)
   const home = await readFile(resolve(output, 'index.html'), 'utf8')
   assert.match(home, /class="hero-lead">[^<]*Half-Life и GTA\./)
   assert.doesNotMatch(home, /hero-stack|Разрабатываю интерфейсы на Vue и Nuxt/)

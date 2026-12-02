@@ -22,7 +22,7 @@ export default defineNuxtConfig({
       crawlLinks: false,
       failOnError: true,
       ignore: ['/200.html', '/404.html'],
-      routes: [...indexableRoutes.map(path => path.slice(0, -1) || '/'), '/sitemap.xml', '/not-found'],
+      routes: [...indexableRoutes.map(path => path.slice(0, -1) || '/'), '/robots.txt', '/sitemap.xml', '/not-found'],
     },
     hooks: {
       'prerender:generate'(route) {
