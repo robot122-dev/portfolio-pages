@@ -1,6 +1,30 @@
 # Визитка Вадима Бычкова
 
-Статический сайт на Vue 3 и Nuxt 4. Node.js 24 используется в GitHub Actions. Истории, рабочий стек и контакты находятся в `app/data/portfolio.ts`.
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/readme/profile-banner.png">
+  <img src="docs/readme/profile-banner.gif" width="960" alt="Монограмма ВБ. От интерфейса до результата: сценарий, API и проверка.">
+</picture>
+
+Портфолио frontend-разработчика с архивом рабочих кейсов, открытыми проектами и учебными работами по дизайну.
+
+[Открыть сайт](https://robot122-dev.github.io/portfolio-pages/) · [Архив работ](https://robot122-dev.github.io/portfolio-pages/work/) · [Опыт и дизайн](https://robot122-dev.github.io/portfolio-pages/experience/)
+
+## Рабочие кейсы
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/readme/case-results.png">
+  <img src="docs/readme/case-results.gif" width="840" alt="HTML-ответ WordPress: 215 и 36 КБ. Раскрытие описания: медианы 100 и 124 мс. Конфигуратор BAUMECH: пять шагов до заявки.">
+</picture>
+
+- [WordPress](https://robot122-dev.github.io/portfolio-pages/work/wordpress-performance/) — HTML-ответ в замере сократился с **215 до 36 КБ** после включения gzip.
+- [Мобильная карточка товара](https://robot122-dev.github.io/portfolio-pages/work/mobile-details/) — медиана раскрытия **100 мс** у текущей версии и **124 мс** без анимации на одном стенде.
+- [Конфигуратор BAUMECH](https://robot122-dev.github.io/portfolio-pages/work/baumech-configurator/) — **5 шагов** от подбора совместимой техники до расчёта стоимости, PDF и заявки.
+
+## Как устроен сайт
+
+- **Vue 3 и Nuxt 4.** GitHub Pages отдаёт готовый HTML каждой страницы, а Nuxt переключает разделы без перезагрузки. Прямые ссылки работают и без JavaScript.
+- **Embla и PhotoSwipe.** Embla управляет мобильными каруселями. PhotoSwipe открывает диплом и сертификат поверх страницы.
+- **Данные и сборка.** Кейсы, стек и контакты находятся в [`app/data/portfolio.ts`](app/data/portfolio.ts). В GitHub Actions используется Node.js 24.
 
 ## Локальная сборка
 
