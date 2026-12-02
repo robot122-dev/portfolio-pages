@@ -4,7 +4,6 @@ import { profile } from './data/portfolio'
 const base = useRuntimeConfig().app.baseURL
 const mark = `${base}monogram.svg`
 const route = useRoute()
-const inArchive = computed(() => route.path === '/work' || route.path.startsWith('/work/'))
 const navigation = useTemplateRef<HTMLDetailsElement>('navigation')
 const menuToggle = useTemplateRef<HTMLElement>('menuToggle')
 
@@ -32,6 +31,7 @@ useHead({ link: [{ rel: 'icon', type: 'image/svg+xml', href: mark }] })
       <NuxtLink class="identity" to="/" aria-label="На главную" @click="closeMenu">
         <img :src="mark" alt="" width="40" height="40">
       </NuxtLink>
+      <SiteNavigation class="desktop-nav" />
       <details ref="navigation" class="header-menu" @keydown.esc="closeMenu">
         <summary ref="menuToggle" aria-label="Меню">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
@@ -39,11 +39,7 @@ useHead({ link: [{ rel: 'icon', type: 'image/svg+xml', href: mark }] })
             <path class="menu-cross" d="m6 6 12 12M18 6 6 18" />
           </svg>
         </summary>
-        <nav aria-label="Основная навигация">
-          <NuxtLink to="/work/" :aria-current="inArchive ? 'location' : undefined" @click="closeMenu">Работы</NuxtLink>
-          <NuxtLink to="/experience/" :aria-current="route.path.startsWith('/experience') ? 'page' : undefined" @click="closeMenu">Обо мне</NuxtLink>
-          <a href="#contact" @click="closeMenu">Контакты <span aria-hidden="true">↓</span></a>
-        </nav>
+        <SiteNavigation @click="closeMenu" />
       </details>
     </div>
   </header>

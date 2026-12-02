@@ -49,6 +49,8 @@ a:focus-visible { outline: 2px solid var(--rust); outline-offset: 5px; }
 .site-header a { display: inline-flex; align-items: center; min-height: 2.75rem; text-decoration: none; }
 .identity { justify-content: center; min-width: 2.75rem; border-radius: .65rem; }
 .identity img { display: block; }
+.desktop-nav { display: flex; gap: clamp(1rem, 3vw, 2.4rem); }
+.header-menu { display: none; }
 .header-menu summary {
   display: grid;
   place-items: center;
@@ -65,7 +67,7 @@ a:focus-visible { outline: 2px solid var(--rust); outline-offset: 5px; }
 .header-menu[open] summary { background: var(--pale); }
 .header-menu:not([open]) .menu-cross,
 .header-menu[open] .menu-bars { display: none; }
-.site-header nav {
+.header-menu nav {
   position: absolute;
   inset: calc(100% + .5rem) 0 auto auto;
   display: grid;
@@ -77,6 +79,11 @@ a:focus-visible { outline: 2px solid var(--rust); outline-offset: 5px; }
   box-shadow: 0 .5rem 1.2rem rgb(32 44 37 / .12);
 }
 .site-header nav a { font-size: .93rem; position: relative; gap: .3rem; }
+
+@media (max-width: 36rem) {
+  .desktop-nav { display: none; }
+  .header-menu { display: block; }
+}
 
 .hero {
   display: grid;
