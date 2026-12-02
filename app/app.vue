@@ -77,6 +77,8 @@ useSeoMeta({
 
   <div id="analytics-dock" class="analytics-dock"></div>
 
+  <WinterDecor />
+
   <div class="reading-progress" aria-hidden="true">
     <div class="reading-track">
       <span class="reading-fill"></span>
@@ -88,6 +90,11 @@ useSeoMeta({
           <path class="duck-wing" d="M10 18c2.8 3 7 3.2 10 .6" />
           <path class="duck-bill" d="m28.2 10.1 3.1 1.5-2.7 1.7" />
           <circle cx="25.4" cy="9.5" r="1" fill="#23382c" />
+          <g stroke="#65352e" stroke-width=".65" stroke-linejoin="round">
+            <path d="M17.4 6.8c.5-3.1 2.1-7.3 4.8-8.4 2.3-.9 4.2.7 5.2 3.9-2.1-1.6-3.1-1.1-3.9.3l1.9 2.8z" fill="#aa4238" />
+            <path d="M16.9 5.7c2.5-.9 5.6-1.5 8.5-1.7 1.4-.1 1.8 1.8.5 2.3-3 .3-5.9.8-8.2 1.7-1.4.5-2-1.8-.8-2.3Z" fill="#fff8e8" />
+            <circle cx="27.3" cy="2.4" r="1.35" fill="#fff8e8" />
+          </g>
         </svg>
       </span>
     </div>
