@@ -34,7 +34,7 @@ useSeoMeta({
         </section>
         <section id="github-projects" class="archive-group">
           <h2>Проекты на GitHub</h2>
-          <ProjectCards :projects="githubProjects" />
+          <ProjectCards :projects="githubProjects" label="Листание проектов GitHub" />
         </section>
       </div>
     </div>

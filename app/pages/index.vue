@@ -31,8 +31,7 @@ useSeoMeta({
         <h2 id="selected-title">Избранные работы</h2>
         <NuxtLink class="text-link desktop-link" to="/work/">Весь архив <ForwardArrow /></NuxtLink>
       </div>
-      <p class="mobile-slide-hint">Листайте вправо <ForwardArrow /></p>
-      <div class="mobile-slides featured-slides" @focusin="revealFocusedSlide">
+      <MobileCarousel label="Листание избранных работ" track-class="featured-slides">
         <article v-for="entry in featured" :key="entry.slug" class="feature" :class="`feature-${entry.slug}`">
           <div class="feature-copy">
             <p class="eyebrow">{{ entry.area }}</p>
@@ -44,7 +43,7 @@ useSeoMeta({
           </div>
           <CaseFigure :entry="entry" />
         </article>
-      </div>
+      </MobileCarousel>
       <NuxtLink class="button button-outline" to="/work/">Все кейсы <ForwardArrow /></NuxtLink>
     </section>
 

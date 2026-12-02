@@ -127,7 +127,7 @@ useSeoMeta({
       <h2 id="design-projects-title">Учебные работы по дизайну</h2>
       <div>
         <p>В Яндекс Практикуме изучал типографику, композицию, цвет и работу с референсами. Здесь собраны задания курса по вёрстке статей, визуальной коммуникации и оформлению презентаций.</p>
-        <ProjectCards :projects="designProjects" />
+        <ProjectCards :projects="designProjects" label="Листание учебных работ" />
       </div>
     </section>
     <div class="actions">
