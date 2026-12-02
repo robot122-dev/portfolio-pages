@@ -702,3 +702,32 @@ a:focus-visible { outline: 2px solid var(--rust); outline-offset: 5px; }
 .showcase-source { margin: .5rem .85rem 0; }
 .showcase-card p { margin: .45rem .85rem .85rem; color: var(--muted); font-size: .9rem; }
 .showcase-secondary { display: inline-block; margin: 0 .85rem .85rem; }
+
+.mobile-slide-hint { display: none; }
+
+@media (max-width: 36rem) {
+  p.mobile-slide-hint {
+    display: flex;
+    align-items: center;
+    gap: .35rem;
+    margin: 0 0 .55rem;
+    color: var(--green);
+    font: .78rem var(--mono);
+  }
+
+  .mobile-slides {
+    display: grid;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: calc(100% - 1.75rem);
+    align-items: start;
+    gap: .75rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+  }
+
+  .mobile-slides > * { min-width: 0; scroll-snap-align: start; }
+  .mobile-slides a:focus-visible { outline-offset: -3px; }
+  .featured-slides { margin-bottom: .75rem; }
+  .featured-slides .feature { gap: .9rem; padding-block: 1rem; }
+}

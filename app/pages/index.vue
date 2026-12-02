@@ -31,17 +31,20 @@ useSeoMeta({
         <h2 id="selected-title">Избранные работы</h2>
         <NuxtLink class="text-link desktop-link" to="/work/">Весь архив <ForwardArrow /></NuxtLink>
       </div>
-      <article v-for="entry in featured" :key="entry.slug" class="feature" :class="`feature-${entry.slug}`">
-        <div class="feature-copy">
-          <p class="eyebrow">{{ entry.area }}</p>
-          <h3>{{ entry.slug === 'baumech-configurator' ? 'Конфигуратор BAUMECH' : entry.title }}</h3>
-          <p>{{ entry.summary }}</p>
-          <NuxtLink class="button button-outline" :aria-label="`Читать кейс: ${entry.title}`" :to="`/work/${entry.slug}/`">
-            Читать кейс <ForwardArrow />
-          </NuxtLink>
-        </div>
-        <CaseFigure :entry="entry" />
-      </article>
+      <p class="mobile-slide-hint">Листайте вправо <ForwardArrow /></p>
+      <div class="mobile-slides featured-slides" @focusin="revealFocusedSlide">
+        <article v-for="entry in featured" :key="entry.slug" class="feature" :class="`feature-${entry.slug}`">
+          <div class="feature-copy">
+            <p class="eyebrow">{{ entry.area }}</p>
+            <h3>{{ entry.slug === 'baumech-configurator' ? 'Конфигуратор BAUMECH' : entry.title }}</h3>
+            <p>{{ entry.summary }}</p>
+            <NuxtLink class="button button-outline" :aria-label="`Читать кейс: ${entry.title}`" :to="`/work/${entry.slug}/`">
+              Читать кейс <ForwardArrow />
+            </NuxtLink>
+          </div>
+          <CaseFigure :entry="entry" />
+        </article>
+      </div>
       <NuxtLink class="button button-outline" to="/work/">Все кейсы <ForwardArrow /></NuxtLink>
     </section>
 
