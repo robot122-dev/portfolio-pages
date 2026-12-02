@@ -1,10 +1,12 @@
 <script setup lang="ts">
 import { profile } from '../data/portfolio'
 
-useSeoMeta({
-  title: 'Обработка данных — Вадим Бычков',
-  description: 'Какие данные обрабатываются на сайте портфолио и как управлять аналитикой.',
-})
+usePortfolioSeo(
+  'Обработка данных — Вадим Бычков',
+  'Какие данные обрабатываются на сайте портфолио и как управлять аналитикой.',
+  'privacy',
+)
+useSeoMeta({ robots: 'noindex, follow' })
 </script>
 
 <template>

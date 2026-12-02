@@ -5,6 +5,7 @@ const { app: { baseURL: base }, public: { siteOrigin } } = useRuntimeConfig()
 const mark = `${base}monogram.svg`
 const route = useRoute()
 const canonicalPath = computed(() => base + (route.path === '/' ? '' : route.path.slice(1).replace(/\/?$/, '/')))
+const canonical = computed(() => new URL(canonicalPath.value, siteOrigin).href)
 const navigation = useTemplateRef<HTMLDetailsElement>('navigation')
 const menuToggle = useTemplateRef<HTMLElement>('menuToggle')
 
@@ -24,13 +25,21 @@ onUnmounted(() => document.removeEventListener('pointerdown', dismissMenu))
 
 useHead(() => ({
   link: [
-    { rel: 'icon', type: 'image/svg+xml', href: mark },
+    { rel: 'icon', type: 'image/x-icon', href: `${base}favicon.ico` },
+    { rel: 'icon', type: 'image/png', sizes: '120x120', href: `${base}favicon-120.png` },
+    { rel: 'icon', type: 'image/svg+xml', sizes: 'any', href: mark },
+    { rel: 'apple-touch-icon', sizes: '180x180', href: `${base}apple-touch-icon.png` },
+    { rel: 'manifest', href: `${base}site.webmanifest` },
     ...(canonicalPath.value === `${base}not-found/` ? [] : [{
       rel: 'canonical',
-      href: new URL(canonicalPath.value, siteOrigin).href,
+      href: canonical.value,
     }]),
   ],
 }))
+useSeoMeta({
+  themeColor: '#f3f2e8',
+  ogUrl: () => canonicalPath.value === `${base}not-found/` ? undefined : canonical.value,
+})
 </script>
 
 <template>

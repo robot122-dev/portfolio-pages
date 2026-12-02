@@ -30,10 +30,12 @@ lightbox.addFilter('domItemData', (item, _, link) => {
   return item
 })
 
-useSeoMeta({
-  title: 'Обо мне и мой опыт — Вадим Бычков',
-  description: 'Опыт Вадима Бычкова во frontend-разработке, профессиональное образование, сертификат Case Lab, диплом по графическому дизайну и учебные работы.',
-})
+usePortfolioSeo(
+  'Опыт веб-разработки и дизайн — Вадим Бычков',
+  'Опыт Вадима Бычкова в разработке интерфейсов и интеграциях. JavaScript, TypeScript, Vue, Nuxt, 1С-Битрикс, WordPress и учебные проекты по дизайну.',
+  'experience',
+  'Вадим Бычков, опыт работы, JavaScript, TypeScript, Vue, Nuxt, PHP, 1С-Битрикс, WordPress, Figma',
+)
 </script>
 
 <template>

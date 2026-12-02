@@ -1,6 +1,6 @@
 export const profile = {
   name: 'Вадим Бычков',
-  role: 'Frontend-разработчик',
+  role: 'Фронтенд-разработчик',
   email: 'iam@vadim4ndreevich.ru',
   telegram: 'blackblonde',
   github: 'https://github.com/robot122-dev',
@@ -285,7 +285,7 @@ export const githubProjects: ShowcaseProject[] = [
 
 export type WorkEntry = (typeof work)[number]
 
-export const indexableRoutes = ['/', '/experience/', '/work/', '/privacy/', ...work.map(entry => `/work/${entry.slug}/`)]
+export const indexableRoutes = ['/', '/experience/', '/work/', ...work.map(entry => `/work/${entry.slug}/`)]
 
 export const workTopics = [
   { id: 'interfaces', title: 'Интерфейсы' },

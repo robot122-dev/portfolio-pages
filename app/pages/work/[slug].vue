@@ -9,10 +9,7 @@ const entry = work[index]
 if (!entry) throw createError({ statusCode: 404 })
 
 const next = work[(index + 1) % work.length]!
-useSeoMeta({
-  title: `${entry.title} — Вадим Бычков`,
-  description: entry.summary,
-})
+usePortfolioSeo(`${entry.title} — Вадим Бычков`, entry.summary, entry.slug, entry.tools)
 </script>
 
 <template>

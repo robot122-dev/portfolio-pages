@@ -9,7 +9,7 @@ const base = process.env.NUXT_APP_BASE_URL || '/'
 const origin = process.env.NUXT_PUBLIC_SITE_ORIGIN || 'https://robot122-dev.github.io'
 const metrikaConfigured = /^\d+$/.test(process.env.NUXT_PUBLIC_METRIKA_ID?.trim() ?? '')
 const pages = {
-  'index.html': 'Frontend-разработчик',
+  'index.html': 'Фронтенд-разработчик',
   'experience/index.html': 'Case Lab',
   'work/index.html': 'Архив работ',
   'privacy/index.html': 'Обработка данных',
@@ -40,8 +40,22 @@ test('публикуются HTML, клиентская навигация и п
       assert.doesNotMatch(html, /rel="canonical"/, file)
     } else {
       const url = new URL(base + file.slice(0, -'index.html'.length), origin).href
-      indexableUrls.push(url)
+      if (file === 'privacy/index.html') {
+        assert.match(html, /<meta name="robots" content="noindex, follow">/, file)
+      } else {
+        indexableUrls.push(url)
+        assert.doesNotMatch(html, /<meta name="robots" content="[^"]*noindex/, file)
+      }
       assert.ok(html.includes(`<link rel="canonical" href="${url}">`), file)
+      const cover = file === 'index.html' ? 'home' : file.split('/').at(-2)
+      const image = new URL(base + `share/${cover}.jpg`, origin).href
+      assert.ok(html.includes(`<meta property="og:url" content="${url}">`), file)
+      assert.ok(html.includes(`<meta property="og:image" content="${image}">`), file)
+      assert.ok(html.includes(`<meta name="twitter:image" content="${image}">`), file)
+      assert.match(html, /<meta property="og:title" content="[^"]+">/, file)
+      assert.match(html, /<meta property="og:image:width" content="1200">/, file)
+      assert.match(html, /<meta property="og:image:height" content="630">/, file)
+      await readFile(resolve(output, `share/${cover}.jpg`))
       assert.match(html, /<script\b[^>]*type="module"[^>]*src="/i, file)
       assert.ok(csp.index < html.indexOf('<script'), file)
       for (const [, attrs, body] of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
@@ -63,6 +77,15 @@ test('публикуются HTML, клиентская навигация и п
   const robots = await readFile(resolve(output, 'robots.txt'), 'utf8')
   assert.equal(robots, `User-agent: *\nAllow: /\nSitemap: ${new URL(base + 'sitemap.xml', origin).href}\n`)
   const home = await readFile(resolve(output, 'index.html'), 'utf8')
+  assert.match(home, /<meta name="keywords" content="[^"]*фронтенд-разработчик/)
+  const profileData = JSON.parse(home.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1])
+  assert.equal(profileData['@type'], 'ProfilePage')
+  assert.equal(profileData.mainEntity.url, new URL(base, origin).href)
+  for (const icon of ['favicon.ico', 'favicon-120.png', 'apple-touch-icon.png', 'site.webmanifest']) {
+    assert.ok(home.includes(`href="${base}${icon}"`), icon)
+  }
+  const manifest = JSON.parse(await readFile(resolve(output, 'site.webmanifest'), 'utf8'))
+  for (const icon of manifest.icons) await readFile(resolve(output, icon.src))
   assert.match(home, /class="hero-lead">[^<]*Half-Life и GTA\./)
   assert.doesNotMatch(home, /hero-stack|Разрабатываю интерфейсы на Vue и Nuxt/)
   assert.ok(home.includes('Масса HTML-ответа'))

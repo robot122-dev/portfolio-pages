@@ -1,11 +1,31 @@
 <script setup lang="ts">
 import { profile, work } from '../data/portfolio'
 
-const base = useRuntimeConfig().app.baseURL
+const { app: { baseURL: base }, public: { siteOrigin } } = useRuntimeConfig()
 const featured = work.filter(entry => entry.slug === 'baumech-configurator' || entry.slug === 'wordpress-performance')
-useSeoMeta({
-  title: `${profile.name} — ${profile.role}`,
-  description: 'Вадим Бычков, frontend-разработчик. Доработка сайтов и веб-сервисов, интеграции и производительность. Рабочие кейсы, опыт и контакты.',
+usePortfolioSeo(
+  'Вадим Бычков — фронтенд-разработчик · Портфолио',
+  'Портфолио Вадима Бычкова. Разработка веб-интерфейсов, каталогов и конфигураторов, интеграции с CRM и оптимизация сайтов. Рабочие кейсы, опыт и контакты.',
+  'home',
+  'Вадим Бычков, Vadim Bychkov, фронтенд-разработчик, frontend-разработчик, веб-разработка, портфолио',
+)
+useHead({
+  script: [{
+    type: 'application/ld+json',
+    textContent: JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'ProfilePage',
+      mainEntity: {
+        '@type': 'Person',
+        name: profile.name,
+        alternateName: 'Vadim Bychkov',
+        jobTitle: profile.role,
+        url: new URL(base, siteOrigin).href,
+        image: new URL(`${base}portrait.webp`, siteOrigin).href,
+        sameAs: [profile.github],
+      },
+    }),
+  }],
 })
 </script>
 

@@ -1,10 +1,12 @@
 <script setup lang="ts">
 import { githubProjects, work, workTopics } from '../../data/portfolio'
 
-useSeoMeta({
-  title: 'Архив работ — Вадим Бычков',
-  description: 'Кейсы о Vue и Nuxt, конфигураторах, работе с каталогами, производительности и серверной проверке заявок.',
-})
+usePortfolioSeo(
+  'Кейсы веб-разработки — Вадим Бычков',
+  'Конфигуратор BAUMECH, автомобильный каталог на Vue и Nuxt, оптимизация WordPress и интеграции с 1С. Задачи, решения и результаты.',
+  'work',
+  'кейсы веб-разработки, BAUMECH, Vue, Nuxt, оптимизация WordPress, интеграция с 1С',
+)
 </script>
 
 <template>

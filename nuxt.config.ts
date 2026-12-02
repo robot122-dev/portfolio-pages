@@ -22,7 +22,7 @@ export default defineNuxtConfig({
       crawlLinks: false,
       failOnError: true,
       ignore: ['/200.html', '/404.html'],
-      routes: [...indexableRoutes.map(path => path.slice(0, -1) || '/'), '/robots.txt', '/sitemap.xml', '/not-found'],
+      routes: [...indexableRoutes.map(path => path.slice(0, -1) || '/'), '/privacy', '/robots.txt', '/sitemap.xml', '/not-found'],
     },
     hooks: {
       'prerender:generate'(route) {
@@ -38,7 +38,7 @@ export default defineNuxtConfig({
         const metrika = route.route !== '/not-found' && /^\d+$/.test(process.env.NUXT_PUBLIC_METRIKA_ID?.trim() ?? '')
         const metrikaOrigin = metrika ? ' https://mc.yandex.ru' : ''
         const metrikaScript = metrika ? `${metrikaOrigin}/metrika/tag.js` : ''
-        const policy = `default-src 'none'; script-src ${scripts}${metrikaScript}; connect-src 'self'${metrikaOrigin}; style-src 'self'; font-src 'self'; img-src 'self'${metrikaOrigin}; base-uri 'none'; form-action 'none'`
+        const policy = `default-src 'none'; script-src ${scripts}${metrikaScript}; connect-src 'self'${metrikaOrigin}; style-src 'self'; font-src 'self'; img-src 'self'${metrikaOrigin}; manifest-src 'self'; base-uri 'none'; form-action 'none'`
         route.contents = html.replace(/<head>/i, '<head><meta http-equiv="Content-Security-Policy" content="' + policy + '">')
         if (route.route === '/not-found') route.fileName = '/404.html'
       },
