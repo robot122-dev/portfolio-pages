@@ -31,7 +31,6 @@ usePortfolioSchema((site, personId) => [
     jobTitle: profile.role,
     url: site.href,
     image: new URL('portrait.webp', site).href,
-    sameAs: [profile.github],
   },
 ])
 </script>

@@ -3,7 +3,7 @@ import { profile } from '../data/portfolio'
 
 usePortfolioSeo(
   'Обработка данных — Вадим Бычков',
-  'Какие данные обрабатываются на сайте портфолио и как управлять аналитикой.',
+  'Как обрабатываются обращения через форму и как управлять аналитикой на сайте.',
   'privacy',
 )
 useSeoMeta({ robots: 'noindex, follow' })
@@ -13,8 +13,15 @@ useSeoMeta({ robots: 'noindex, follow' })
   <article class="experience-page">
     <header class="page-heading">
       <h1>Обработка данных</h1>
-      <p>За настройки аналитики на сайте отвечает {{ profile.name }}. По вопросам об обработке данных можно написать на <a :href="`mailto:${profile.email}`">{{ profile.email }}</a>.</p>
+      <p>За обработку обращений и настройки аналитики отвечает {{ profile.name }}. Задать вопрос об обработке данных или запросить их удаление можно <a :href="profile.contactForm">через форму обратной связи</a>.</p>
     </header>
+    <section class="about-story" aria-labelledby="privacy-contact">
+      <h2 id="privacy-contact">Обратная связь</h2>
+      <div>
+        <p>Форма открывается в Яндекс Формах. Она запрашивает email для ответа и текст сообщения. Ответ сохраняется в закрытом кабинете владельца формы, а на его почту приходит уведомление. Данные используются для работы с обращением.</p>
+        <p>Перед отправкой Яндекс проверяет, что форму заполняет человек. <a href="https://yandex.ru/legal/confidential/">Политика Яндекса</a>.</p>
+      </div>
+    </section>
     <section class="about-story" aria-labelledby="privacy-analytics">
       <h2 id="privacy-analytics">Яндекс Метрика</h2>
       <div>
@@ -26,7 +33,7 @@ useSeoMeta({ robots: 'noindex, follow' })
     <section class="about-story" aria-labelledby="privacy-choice">
       <h2 id="privacy-choice">Как изменить выбор</h2>
       <div>
-        <p>Сайт запоминает выбор в хранилище браузера. Чтобы отозвать согласие, внизу страницы открой «Настройки аналитики» и выбери «Отключить». За сведениями об обработке или с запросом об удалении данных можно обратиться по указанной выше почте.</p>
+        <p>Сайт запоминает выбор в хранилище браузера. Чтобы отозвать согласие, внизу страницы открой «Настройки аналитики» и выбери «Отключить».</p>
       </div>
     </section>
     <section class="about-story" aria-labelledby="privacy-host">

@@ -1,9 +1,7 @@
 export const profile = {
   name: 'Вадим Бычков',
   role: 'Фронтенд-разработчик',
-  email: 'iam@vadim4ndreevich.ru',
-  telegram: 'blackblonde',
-  github: 'https://github.com/robot122-dev',
+  contactForm: 'https://forms.yandex.ru/u/6b102c13974ab25be03781e4/',
 }
 
 export const work = [

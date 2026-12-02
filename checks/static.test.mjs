@@ -8,6 +8,7 @@ const output = resolve('.output/public')
 const base = process.env.NUXT_APP_BASE_URL || '/'
 const origin = process.env.NUXT_PUBLIC_SITE_ORIGIN || 'https://robot122-dev.github.io'
 const metrikaConfigured = /^\d+$/.test(process.env.NUXT_PUBLIC_METRIKA_ID?.trim() ?? '')
+const contactForm = 'https://forms.yandex.ru/u/6b102c13974ab25be03781e4/'
 const pages = {
   'index.html': 'Фронтенд-разработчик',
   'experience/index.html': 'Case Lab',
@@ -54,6 +55,8 @@ test('публикуются HTML, клиентская навигация и п
       assert.doesNotMatch(html, /rel="canonical"/, file)
     } else {
       const url = new URL(base + file.slice(0, -'index.html'.length), origin).href
+      assert.ok(html.includes('href="' + contactForm + '"'), file)
+      assert.doesNotMatch(html, /mailto:|https:\/\/t\.me\/|telegram-qr\.svg|href="https:\/\/github\.com\/robot122-dev"/i, file)
       if (file === 'privacy/index.html') {
         assert.match(html, /<meta name="robots" content="noindex, follow">/, file)
       } else {
@@ -123,8 +126,6 @@ test('публикуются HTML, клиентская навигация и п
   assert.doesNotMatch(home, /hero-stack|Разрабатываю интерфейсы на Vue и Nuxt/)
   assert.ok(home.includes('Масса HTML-ответа'))
   assert.match(home, /class="reading-progress" aria-hidden="true"/)
-  assert.match(home, /href="https:\/\/t\.me\/blackblonde" class="contact-action contact-telegram"[\s\S]*?telegram-qr\.svg" alt="" width="84" height="84"/)
-  assert.match(home, /href="mailto:iam@vadim4ndreevich\.ru"[\s\S]*?class="mail-icon"/)
   const wordpress = await readFile(resolve(output, 'work/wordpress-performance/index.html'), 'utf8')
   assert.match(wordpress, /<meter[^>]*value="36"[^>]*max="215"/)
   const about = await readFile(resolve(output, 'experience/index.html'), 'utf8')
@@ -135,5 +136,7 @@ test('публикуются HTML, клиентская навигация и п
   assert.ok(about.includes('src="' + base + 'case-lab-javascript.webp"'))
   assert.match(about, /yandex-design-diploma-1\.webp" data-pswp-width="2100" data-pswp-height="1485"/)
   assert.match(about, /yandex-design-diploma-2\.webp" data-pswp-width="2100" data-pswp-height="1485"/)
-  assert.deepEqual((await readdir(output, { recursive: true })).filter(file => /(?:^|\/)(?:admin|api)(?:\/|$)/.test(file)), [])
+  const files = await readdir(output, { recursive: true })
+  assert.ok(!files.includes('telegram-qr.svg'))
+  assert.deepEqual(files.filter(file => /(?:^|\/)(?:admin|api)(?:\/|$)/.test(file)), [])
 })

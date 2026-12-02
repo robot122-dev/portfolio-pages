@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import PhotoSwipeLightbox from 'photoswipe/lightbox'
 import 'photoswipe/style.css'
-import { designProjects, experience, profile } from '../data/portfolio'
+import { designProjects, experience } from '../data/portfolio'
 
 const base = useRuntimeConfig().app.baseURL
 const page = useTemplateRef('page')
@@ -139,7 +139,6 @@ usePortfolioSchema((site, personId) => [{
       </div>
     </section>
     <div class="actions">
-      <a class="button button-outline" :href="profile.github">Мой GitHub <ForwardArrow /></a>
       <NuxtLink class="button button-primary" to="/work/">Посмотреть работы <ForwardArrow /></NuxtLink>
     </div>
   </article>

@@ -374,23 +374,20 @@ a:focus-visible { outline: 2px solid var(--rust); outline-offset: 5px; }
 }
 .contact h2 { font-size: clamp(1.95rem, 4.5vw, 3.7rem); letter-spacing: -.055em; }
 .contact-copy p { color: #d6e3cc; margin-top: .7rem; max-width: 45ch; }
-.contact-links { font-style: normal; border-block: 1px solid #819682; }
 .contact-action {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: .65rem;
   text-decoration: none;
-  padding: .35rem .5rem;
-  min-height: 3rem;
+  padding: .85rem 1rem;
+  min-height: 4.5rem;
+  border-block: 1px solid #819682;
 }
-.contact-action + .contact-action { border-top: 1px solid #819682; }
 .contact-action strong, .contact-action small { display: block; }
 .contact-action small { color: #d6e3cc; overflow-wrap: anywhere; }
 .contact-action:hover { background: #344d3c; }
 .contact-action:focus-visible { outline-color: var(--pale); }
-.contact-telegram img { display: block; width: 5.25rem; height: auto; aspect-ratio: 1; border-radius: .25rem; }
-.mail-icon { width: 2rem; height: 2rem; color: var(--pale); }
 .contact-action:active { background: #405b45; }
 
 @media (max-width: 45rem) {
@@ -495,10 +492,9 @@ a:focus-visible { outline: 2px solid var(--rust); outline-offset: 5px; }
   @keyframes page-in { from { opacity: .35; translate: 0 .65rem; } to { opacity: 1; translate: 0 0; } }
 
   .button, .contact-action, .archive-nav a, .next-project { transition: background-color 180ms ease, transform 160ms ease; }
-  .forward-arrow svg, .mail-fold, .site-header nav a::after { transition: transform 220ms cubic-bezier(.18,.72,.29,1); }
+  .forward-arrow svg, .site-header nav a::after { transition: transform 220ms cubic-bezier(.18,.72,.29,1); }
   a:is(:hover,:focus-visible) .forward-arrow svg { transform: translateX(2px); }
   .button:active, .contact-action:active { transform: translateY(2px); }
-  .contact-mail:is(:hover,:focus-visible) .mail-fold { transform: translateY(-1.5px); }
   .hero-portrait img { animation: portrait-in 580ms cubic-bezier(.19,.74,.25,1) both; }
   @keyframes portrait-in { from { opacity: .55; transform: translateY(.65rem); } to { opacity: 1; transform: translateY(0); } }
   @supports (animation-timeline: view()) {

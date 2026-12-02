@@ -73,23 +73,10 @@ useSeoMeta({
         <p>Расскажите о задаче и ожидаемом результате.</p>
         <AnalyticsConsent />
       </div>
-      <address class="contact-links">
-        <a :href="`https://t.me/${profile.telegram}`" class="contact-action contact-telegram">
-          <span>
-            <strong>Telegram</strong>
-            <small>@{{ profile.telegram }}</small>
-          </span>
-          <img :src="`${base}telegram-qr.svg`" alt="" width="84" height="84" loading="lazy">
-        </a>
-        <a :href="`mailto:${profile.email}`" class="contact-action contact-mail">
-          <span><strong>Почта</strong><small>{{ profile.email }}</small></span>
-          <svg class="mail-icon" viewBox="0 0 40 40" fill="none" aria-hidden="true" focusable="false">
-            <rect x="6" y="10" width="28" height="20" rx="3" fill="currentColor" fill-opacity=".13" stroke="currentColor" stroke-width="1.7"/>
-            <path class="mail-fold" d="m8 12 10 8a3 3 0 0 0 4 0l10-8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
-            <path d="m8 28 7-6m17 6-7-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
-          </svg>
-        </a>
-      </address>
+      <a :href="profile.contactForm" class="contact-action">
+        <span><strong>Написать</strong><small>Форма обратной связи на Яндексе</small></span>
+        <ForwardArrow />
+      </a>
     </div>
   </footer>
 
