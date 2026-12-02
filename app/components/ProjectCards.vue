@@ -10,8 +10,8 @@ const base = useRuntimeConfig().app.baseURL
     <li v-for="project in projects" :key="project.href" class="showcase-card" :class="{ 'showcase-cover': !project.preview }">
       <a class="showcase-primary" :href="project.href">
         <div v-if="project.preview" class="showcase-preview" aria-hidden="true">
-          <img class="showcase-preview-backdrop" :src="`${base}project-previews/${project.preview}`" alt="" loading="lazy" decoding="async">
-          <img class="showcase-preview-image" :src="`${base}project-previews/${project.preview}`" alt="" loading="lazy" decoding="async">
+          <img class="showcase-preview-backdrop" :src="`${base}project-previews/${project.preview}`" alt="" loading="lazy" decoding="async" fetchpriority="low">
+          <img class="showcase-preview-image" :src="`${base}project-previews/${project.preview}`" alt="" loading="lazy" decoding="async" fetchpriority="low">
         </div>
         <h3>{{ project.title }}</h3>
         <span class="showcase-source">{{ project.source }} <ForwardArrow /></span>
