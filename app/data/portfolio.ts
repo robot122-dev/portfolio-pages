@@ -1,7 +1,7 @@
 export const profile = {
   name: 'Вадим Бычков',
   role: 'Фронтенд-разработчик',
-  contactForm: 'https://forms.yandex.ru/u/6b102c13974ab25be03781e4/',
+  contactForm: 'https://forms.yandex.ru/u/6b102c13974ab25be03781e4',
 }
 
 export const work = [

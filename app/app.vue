@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import { profile } from './data/portfolio'
-
 const { app: { baseURL: base }, public: { siteOrigin } } = useRuntimeConfig()
 const mark = `${base}monogram.svg`
 const route = useRoute()
@@ -73,10 +71,7 @@ useSeoMeta({
         <p>Расскажите о задаче и ожидаемом результате.</p>
         <AnalyticsConsent />
       </div>
-      <a :href="profile.contactForm" class="contact-action">
-        <span><strong>Написать</strong><small>Форма обратной связи на Яндексе</small></span>
-        <ForwardArrow />
-      </a>
+      <ContactForm />
     </div>
   </footer>
 

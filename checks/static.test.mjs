@@ -8,7 +8,7 @@ const output = resolve('.output/public')
 const base = process.env.NUXT_APP_BASE_URL || '/'
 const origin = process.env.NUXT_PUBLIC_SITE_ORIGIN || 'https://robot122-dev.github.io'
 const metrikaConfigured = /^\d+$/.test(process.env.NUXT_PUBLIC_METRIKA_ID?.trim() ?? '')
-const contactForm = 'https://forms.yandex.ru/u/6b102c13974ab25be03781e4/'
+const contactForm = 'https://forms.yandex.ru/u/6b102c13974ab25be03781e4'
 const pages = {
   'index.html': 'Фронтенд-разработчик',
   'experience/index.html': 'Case Lab',
@@ -45,7 +45,7 @@ test('публикуются HTML, клиентская навигация и п
     assert.equal(csp[1].includes('https://mc.yandex.ru/metrika/tag.js'), metrikaEnabled, file)
     assert.deepEqual(
       csp[1].split('; ').filter(directive => directive.startsWith('frame-src ')),
-      metrikaEnabled ? ['frame-src https://mc.yandex.ru/metrika/match.html'] : [],
+      file === '404.html' ? [] : ['frame-src ' + contactForm + (metrikaEnabled ? ' https://mc.yandex.ru/metrika/match.html' : '')],
       file,
     )
     assert.doesNotMatch(html, /<(?:script|img|link)\b[^>]*(?:src|href)="https:\/\/mc\.yandex\.ru\b/i, file)
@@ -56,6 +56,8 @@ test('публикуются HTML, клиентская навигация и п
     } else {
       const url = new URL(base + file.slice(0, -'index.html'.length), origin).href
       assert.ok(html.includes('href="' + contactForm + '"'), file)
+      assert.match(html, /<dialog\b[^>]*aria-labelledby="contact-dialog-title"/, file)
+      assert.doesNotMatch(html, /<iframe\b[^>]*\bsrc="https:\/\/forms\.yandex\.ru/i, file)
       assert.doesNotMatch(html, /mailto:|https:\/\/t\.me\/|telegram-qr\.svg|href="https:\/\/github\.com\/robot122-dev"/i, file)
       if (file === 'privacy/index.html') {
         assert.match(html, /<meta name="robots" content="noindex, follow">/, file)
