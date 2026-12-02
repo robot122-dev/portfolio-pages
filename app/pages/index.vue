@@ -5,7 +5,7 @@ const base = useRuntimeConfig().app.baseURL
 const featured = work.filter(entry => entry.slug === 'baumech-configurator' || entry.slug === 'wordpress-performance')
 useSeoMeta({
   title: `${profile.name} — ${profile.role}`,
-  description: 'Вадим Бычков. Frontend-разработка на JavaScript и TypeScript, Vue, Nuxt, работа с API и производительность. Избранные работы и контакты.',
+  description: 'Вадим Бычков, frontend-разработчик. Доработка сайтов и веб-сервисов, интеграции и производительность. Рабочие кейсы, опыт и контакты.',
 })
 </script>
 
@@ -13,9 +13,9 @@ useSeoMeta({
   <div>
     <section class="hero" aria-labelledby="profile-title">
       <div class="hero-copy">
-        <p class="eyebrow">{{ profile.role }} <span class="hero-stack">/ Vue · Nuxt</span></p>
+        <p class="eyebrow">{{ profile.role }}</p>
         <h1 id="profile-title">Вадим<br>Бычков</h1>
-        <p class="hero-lead">Разрабатываю интерфейсы на Vue и Nuxt: каталоги, конфигураторы и личные кабинеты.</p>
+        <p class="hero-lead">Делаю сайты и веб-сервисы, люблю игры и увлекаюсь нейросетями. В IT меня привели Half-Life и GTA.</p>
         <div class="actions">
           <NuxtLink class="button button-primary" to="/work/">Смотреть работы <ForwardArrow /></NuxtLink>
           <NuxtLink class="text-link" to="/experience/">Обо мне <ForwardArrow /></NuxtLink>
@@ -50,7 +50,7 @@ useSeoMeta({
     <section class="home-about" aria-labelledby="home-about-title">
       <h2 id="home-about-title">Интерфейс, данные, результат</h2>
       <div>
-        <p>Дорабатываю сценарии на JavaScript, TypeScript, Vue 3 и Nuxt 3. Смотрю на весь путь: что человек делает на экране, какие данные уходят в API и чем подтверждается результат.</p>
+        <p>После возврата из карточки фильтры должны сохраниться, а отправленная заявка должна дойти до CRM. Такие детали проверяю на стенде, проходя тот же путь, что и пользователь.</p>
         <NuxtLink class="text-link" to="/experience/">Опыт и подход к работе <ForwardArrow /></NuxtLink>
       </div>
     </section>

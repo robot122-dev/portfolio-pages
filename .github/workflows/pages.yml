@@ -33,6 +33,8 @@ jobs:
       - name: Build and verify static pages
         env:
           PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          NUXT_PUBLIC_SITE_ORIGIN: ${{ steps.pages.outputs.origin }}
+          NUXT_PUBLIC_METRIKA_ID: ${{ vars.YANDEX_METRIKA_ID }}
         run: |
           export NUXT_APP_BASE_URL="${PAGES_BASE_PATH%/}/"
           npm run generate

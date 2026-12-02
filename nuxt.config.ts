@@ -1,10 +1,13 @@
 import { createHash } from 'node:crypto'
-import { work } from './app/data/portfolio'
+import { indexableRoutes } from './app/data/portfolio'
 
 export default defineNuxtConfig({
   compatibilityDate: '2026-02-01',
   devtools: { enabled: false },
   features: { inlineStyles: false },
+  runtimeConfig: {
+    public: { siteOrigin: 'https://robot122-dev.github.io', metrikaId: '' },
+  },
   routeRules: { '/not-found': { noScripts: true } },
   css: ['@fontsource/pt-serif/400.css', '@fontsource-variable/onest', '@fontsource/ibm-plex-mono/400.css', '~/assets/site.css'],
   app: {
@@ -19,7 +22,7 @@ export default defineNuxtConfig({
       crawlLinks: false,
       failOnError: true,
       ignore: ['/200.html', '/404.html'],
-      routes: ['/', '/experience', '/work', '/not-found', ...work.map(entry => `/work/${entry.slug}`)],
+      routes: [...indexableRoutes.map(path => path.slice(0, -1) || '/'), '/sitemap.xml', '/not-found'],
     },
     hooks: {
       'prerender:generate'(route) {
@@ -32,7 +35,10 @@ export default defineNuxtConfig({
           hashes.add("'sha256-" + createHash('sha256').update(body).digest('base64') + "'")
         }
         const scripts = ["'self'", ...hashes].join(' ')
-        const policy = "default-src 'none'; script-src " + scripts + "; connect-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'"
+        const metrika = route.route !== '/not-found' && /^\d+$/.test(process.env.NUXT_PUBLIC_METRIKA_ID?.trim() ?? '')
+        const metrikaOrigin = metrika ? ' https://mc.yandex.ru' : ''
+        const metrikaScript = metrika ? `${metrikaOrigin}/metrika/tag.js` : ''
+        const policy = `default-src 'none'; script-src ${scripts}${metrikaScript}; connect-src 'self'${metrikaOrigin}; style-src 'self'; font-src 'self'; img-src 'self'${metrikaOrigin}; base-uri 'none'; form-action 'none'`
         route.contents = html.replace(/<head>/i, '<head><meta http-equiv="Content-Security-Policy" content="' + policy + '">')
         if (route.route === '/not-found') route.fileName = '/404.html'
       },

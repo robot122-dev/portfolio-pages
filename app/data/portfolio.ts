@@ -285,6 +285,8 @@ export const githubProjects: ShowcaseProject[] = [
 
 export type WorkEntry = (typeof work)[number]
 
+export const indexableRoutes = ['/', '/experience/', '/work/', '/privacy/', ...work.map(entry => `/work/${entry.slug}/`)]
+
 export const workTopics = [
   { id: 'interfaces', title: 'Интерфейсы' },
   { id: 'catalogs', title: 'Каталоги и данные' },

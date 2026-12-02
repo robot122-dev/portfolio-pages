@@ -6,10 +6,13 @@ import { test } from 'node:test'
 
 const output = resolve('.output/public')
 const base = process.env.NUXT_APP_BASE_URL || '/'
+const origin = process.env.NUXT_PUBLIC_SITE_ORIGIN || 'https://robot122-dev.github.io'
+const metrikaConfigured = /^\d+$/.test(process.env.NUXT_PUBLIC_METRIKA_ID?.trim() ?? '')
 const pages = {
   'index.html': 'Frontend-разработчик',
   'experience/index.html': 'Case Lab',
   'work/index.html': 'Архив работ',
+  'privacy/index.html': 'Обработка данных',
   'work/catalog-save/index.html': 'два товара',
   'work/mobile-details/index.html': '124',
   'work/catalog-import/index.html': 'Три каталога',
@@ -22,15 +25,23 @@ const pages = {
 
 test('публикуются HTML, клиентская навигация и политика скриптов для всех страниц', async () => {
   await readFile(resolve(output, '.nojekyll'))
+  const indexableUrls = []
   for (const [file, snippet] of Object.entries(pages)) {
     const html = await readFile(resolve(output, file), 'utf8')
     assert.ok(html.includes(snippet), file)
     const csp = html.match(/<meta http-equiv="Content-Security-Policy" content="([^"]+)">/)
     assert.ok(csp, file)
     assert.doesNotMatch(csp[1], /unsafe-inline|unsafe-eval/, file)
+    assert.equal(csp[1].includes('https://mc.yandex.ru/metrika/tag.js'), metrikaConfigured && file !== '404.html', file)
+    assert.doesNotMatch(html, /<(?:script|img|link)\b[^>]*(?:src|href)="https:\/\/mc\.yandex\.ru\b/i, file)
     if (file === '404.html') {
       assert.doesNotMatch(html, /<script\b/i, file)
+      assert.match(html, /<meta name="robots" content="noindex">/, file)
+      assert.doesNotMatch(html, /rel="canonical"/, file)
     } else {
+      const url = new URL(base + file.slice(0, -'index.html'.length), origin).href
+      indexableUrls.push(url)
+      assert.ok(html.includes(`<link rel="canonical" href="${url}">`), file)
       assert.match(html, /<script\b[^>]*type="module"[^>]*src="/i, file)
       assert.ok(csp.index < html.indexOf('<script'), file)
       for (const [, attrs, body] of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
@@ -47,7 +58,11 @@ test('публикуются HTML, клиентская навигация и п
       await readFile(resolve(output, target.endsWith('/') || !target ? target + 'index.html' : target))
     }
   }
+  const sitemap = await readFile(resolve(output, 'sitemap.xml'), 'utf8')
+  assert.deepEqual([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1]).sort(), indexableUrls.sort())
   const home = await readFile(resolve(output, 'index.html'), 'utf8')
+  assert.match(home, /class="hero-lead">[^<]*Half-Life и GTA\./)
+  assert.doesNotMatch(home, /hero-stack|Разрабатываю интерфейсы на Vue и Nuxt/)
   assert.ok(home.includes('Масса HTML-ответа'))
   assert.match(home, /class="reading-progress" aria-hidden="true"/)
   assert.match(home, /href="https:\/\/t\.me\/blackblonde" class="contact-action contact-telegram"[\s\S]*?telegram-qr\.svg" alt="" width="84" height="84"/)

@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import { profile } from './data/portfolio'
 
-const base = useRuntimeConfig().app.baseURL
+const { app: { baseURL: base }, public: { siteOrigin } } = useRuntimeConfig()
 const mark = `${base}monogram.svg`
 const route = useRoute()
+const canonicalPath = computed(() => base + (route.path === '/' ? '' : route.path.slice(1).replace(/\/?$/, '/')))
 const navigation = useTemplateRef<HTMLDetailsElement>('navigation')
 const menuToggle = useTemplateRef<HTMLElement>('menuToggle')
 
@@ -21,7 +22,15 @@ watch(() => route.fullPath, closeMenu)
 onMounted(() => document.addEventListener('pointerdown', dismissMenu))
 onUnmounted(() => document.removeEventListener('pointerdown', dismissMenu))
 
-useHead({ link: [{ rel: 'icon', type: 'image/svg+xml', href: mark }] })
+useHead(() => ({
+  link: [
+    { rel: 'icon', type: 'image/svg+xml', href: mark },
+    ...(canonicalPath.value === `${base}not-found/` ? [] : [{
+      rel: 'canonical',
+      href: new URL(canonicalPath.value, siteOrigin).href,
+    }]),
+  ],
+}))
 </script>
 
 <template>
@@ -53,6 +62,8 @@ useHead({ link: [{ rel: 'icon', type: 'image/svg+xml', href: mark }] })
       <div class="contact-copy">
         <h2>Связаться со мной</h2>
         <p>Расскажите о задаче и ожидаемом результате.</p>
+        <AnalyticsConsent />
+        <NuxtLink class="privacy-link" to="/privacy/">Обработка данных</NuxtLink>
       </div>
       <address class="contact-links">
         <a :href="`https://t.me/${profile.telegram}`" class="contact-action contact-telegram">

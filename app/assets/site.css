@@ -97,7 +97,6 @@ a:focus-visible { outline: 2px solid var(--rust); outline-offset: 5px; }
 
 .hero-copy { padding-block: .15rem; }
 .eyebrow { font-family: var(--mono); font-size: .82rem; color: var(--green); }
-.hero-stack { color: var(--muted); }
 .hero h1 {
   font-family: 'Onest Variable', system-ui, sans-serif;
   font-size: clamp(4.7rem, 9.6vw, 9rem);
@@ -766,3 +765,37 @@ a:focus-visible { outline: 2px solid var(--rust); outline-offset: 5px; }
   .carousel-prev .forward-arrow { rotate: 180deg; }
   .carousel-counter { min-width: 3.5ch; text-align: center; color: var(--muted); font: .82rem var(--mono); }
 }
+
+.analytics-options {
+  padding: 0;
+  min-height: 2.75rem;
+  border: 0;
+  background: transparent;
+  color: var(--pale);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  cursor: pointer;
+  font: inherit;
+}
+
+.privacy-link { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--pale); }
+.analytics-options + .privacy-link { margin-inline-start: .85rem; }
+
+.analytics-consent {
+  position: fixed;
+  z-index: 4;
+  inset: auto clamp(.75rem, 3vw, 2rem) calc(1.5rem + env(safe-area-inset-bottom)) auto;
+  max-width: min(29rem, calc(100% - 1.5rem));
+  padding: clamp(.85rem, 3vw, 1.3rem);
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 .5rem 1.25rem rgb(32 44 37 / .16);
+}
+
+.analytics-consent h2 { font-size: 1.6rem; }
+.contact .analytics-consent p { color: var(--muted); font-size: .9rem; }
+.analytics-links, .analytics-actions { display: flex; flex-wrap: wrap; gap: .4rem .85rem; }
+.analytics-actions { margin-top: .7rem; }
+.analytics-actions .button { min-height: 2.75rem; cursor: pointer; }
+.analytics-options:focus-visible, .analytics-actions button:focus-visible { outline: 2px solid var(--rust); outline-offset: 3px; }
