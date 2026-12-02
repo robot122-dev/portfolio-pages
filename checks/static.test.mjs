@@ -40,7 +40,13 @@ test('публикуются HTML, клиентская навигация и п
     const csp = html.match(/<meta http-equiv="Content-Security-Policy" content="([^"]+)">/)
     assert.ok(csp, file)
     assert.doesNotMatch(csp[1], /unsafe-inline|unsafe-eval/, file)
-    assert.equal(csp[1].includes('https://mc.yandex.ru/metrika/tag.js'), metrikaConfigured && file !== '404.html', file)
+    const metrikaEnabled = metrikaConfigured && file !== '404.html'
+    assert.equal(csp[1].includes('https://mc.yandex.ru/metrika/tag.js'), metrikaEnabled, file)
+    assert.deepEqual(
+      csp[1].split('; ').filter(directive => directive.startsWith('frame-src ')),
+      metrikaEnabled ? ['frame-src https://mc.yandex.ru/metrika/match.html'] : [],
+      file,
+    )
     assert.doesNotMatch(html, /<(?:script|img|link)\b[^>]*(?:src|href)="https:\/\/mc\.yandex\.ru\b/i, file)
     if (file === '404.html') {
       assert.doesNotMatch(html, /<script\b/i, file)
