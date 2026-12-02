@@ -43,9 +43,16 @@ useSeoMeta({
 <template>
   <a class="skip-link" href="#main">К содержанию</a>
   <header class="site-header">
+    <WinterGarland />
     <div class="header-inner wrap">
       <NuxtLink class="identity" to="/" aria-label="На главную" @click="closeMenu">
         <img :src="mark" alt="" width="40" height="40">
+        <svg class="winter-monogram-hat" viewBox="0 0 34 24" aria-hidden="true" focusable="false">
+          <path d="M5 17C6 10 8 5 12 3C17 0 23 3 28 9C23 7 20 7 19 10L23 15Z" fill="#b7483b" stroke="#71352e" stroke-width="1.1" stroke-linejoin="round" />
+          <path d="M12 4C10 7 9 10 9 13" fill="none" stroke="#e58a70" stroke-width="1.1" stroke-linecap="round" />
+          <path d="M5 15C10 13 17 12 22 13C24 13 25 16 23 17C17 17 11 18 6 20C3 21 2 16 5 15Z" fill="#fff8e8" stroke="#71352e" stroke-width="1" />
+          <circle cx="28.5" cy="9.5" r="2.65" fill="#fff8e8" stroke="#71352e" stroke-width="1" />
+        </svg>
       </NuxtLink>
       <SiteNavigation class="desktop-nav" />
       <details ref="navigation" class="header-menu" @keydown.esc="closeMenu">
