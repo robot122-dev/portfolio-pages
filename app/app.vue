@@ -72,7 +72,6 @@ useSeoMeta({
         <h2>Связаться со мной</h2>
         <p>Расскажите о задаче и ожидаемом результате.</p>
         <AnalyticsConsent />
-        <NuxtLink class="privacy-link" to="/privacy/">Обработка данных</NuxtLink>
       </div>
       <address class="contact-links">
         <a :href="`https://t.me/${profile.telegram}`" class="contact-action contact-telegram">
@@ -93,6 +92,8 @@ useSeoMeta({
       </address>
     </div>
   </footer>
+
+  <div id="analytics-dock" class="analytics-dock"></div>
 
   <div class="reading-progress" aria-hidden="true">
     <div class="reading-track">

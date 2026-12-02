@@ -46,10 +46,16 @@ onMounted(() => {
   if (choice.value === 'allowed') start()
 })
 
-async function showOptions() {
-  open.value = true
+async function toggleOptions() {
+  open.value = !open.value
+  if (!open.value) return
   await nextTick()
-  panel.value?.focus()
+  panel.value?.focus({ preventScroll: true })
+}
+
+function closeOptions() {
+  open.value = false
+  optionsButton.value?.focus({ preventScroll: true })
 }
 
 async function save(next: Choice) {
@@ -73,18 +79,23 @@ watch(() => route.path, () => {
 </script>
 
 <template>
-  <button v-if="ready" ref="optionsButton" type="button" class="analytics-options" @click="showOptions">
-    Настройки аналитики
-  </button>
-  <section v-if="ready && open" ref="panel" class="analytics-consent" aria-labelledby="analytics-title" tabindex="-1">
-    <h2 id="analytics-title">Аналитика посещений</h2>
-    <p>По твоему согласию Яндекс Метрика получает данные о просмотрах, браузере и устройстве и использует аналитические cookies. Это помогает понять, какие разделы посещают. Настройку можно изменить внизу сайта.</p>
-    <p class="analytics-links">
-      <NuxtLink to="/privacy/" @click="open = false">Обработка данных</NuxtLink>
-    </p>
-    <div class="analytics-actions">
-      <button type="button" class="button button-outline" @click="save('denied')">Отключить</button>
-      <button type="button" class="button button-primary" @click="save('allowed')">Разрешить Метрику</button>
-    </div>
-  </section>
+  <div class="contact-policy">
+    <button v-if="ready" ref="optionsButton" type="button" class="analytics-options" aria-controls="analytics-dock" :aria-expanded="open" @click="toggleOptions">
+      Настройки аналитики
+    </button>
+    <NuxtLink class="privacy-link" to="/privacy/" @click="open = false">Обработка данных</NuxtLink>
+  </div>
+  <Teleport v-if="ready && open" to="#analytics-dock">
+    <section ref="panel" class="analytics-consent" aria-labelledby="analytics-title" tabindex="-1" @keydown.esc.stop="closeOptions">
+      <h2 id="analytics-title">Аналитика посещений</h2>
+      <div class="analytics-info">
+        <p>С твоего согласия Яндекс Метрика использует аналитические cookies и получает данные о просмотрах, браузере и устройстве.</p>
+        <p><NuxtLink to="/privacy/" @click="open = false">Обработка данных</NuxtLink></p>
+      </div>
+      <div class="analytics-actions">
+        <button type="button" class="button button-outline" @click="save('denied')">Отключить</button>
+        <button type="button" class="button button-primary" @click="save('allowed')">Разрешить Метрику</button>
+      </div>
+    </section>
+  </Teleport>
 </template>
