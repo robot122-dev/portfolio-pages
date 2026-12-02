@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { work } from '../../data/portfolio'
+import { profile, work } from '../../data/portfolio'
 
 definePageMeta({ key: route => route.path })
 
@@ -10,6 +10,31 @@ if (!entry) throw createError({ statusCode: 404 })
 
 const next = work[(index + 1) % work.length]!
 usePortfolioSeo(`${entry.title} — Вадим Бычков`, entry.summary, entry.slug, entry.tools)
+usePortfolioSchema((site, personId) => {
+  const archive = new URL('work/', site).href
+  const url = new URL(`work/${entry.slug}/`, site).href
+
+  return [
+    {
+      '@type': 'Article',
+      mainEntityOfPage: url,
+      headline: entry.title,
+      description: entry.summary,
+      image: new URL(`share/${entry.slug}.jpg`, site).href,
+      inLanguage: 'ru',
+      keywords: entry.tools,
+      author: { '@type': 'Person', '@id': personId, name: profile.name, url: site.href },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { name: 'Главная', item: site.href },
+        { name: 'Работы', item: archive },
+        { name: entry.title, item: url },
+      ].map((crumb, index) => ({ '@type': 'ListItem', position: index + 1, ...crumb })),
+    },
+  ]
+})
 </script>
 
 <template>

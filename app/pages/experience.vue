@@ -36,6 +36,12 @@ usePortfolioSeo(
   'experience',
   'Вадим Бычков, опыт работы, JavaScript, TypeScript, Vue, Nuxt, PHP, 1С-Битрикс, WordPress, Figma',
 )
+usePortfolioSchema((site, personId) => [{
+  '@type': 'AboutPage',
+  url: new URL('experience/', site).href,
+  name: 'Опыт веб-разработки и дизайн — Вадим Бычков',
+  mainEntity: { '@id': personId },
+}])
 </script>
 
 <template>

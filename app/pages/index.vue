@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { profile, work } from '../data/portfolio'
 
-const { app: { baseURL: base }, public: { siteOrigin } } = useRuntimeConfig()
+const base = useRuntimeConfig().app.baseURL
 const featured = work.filter(entry => entry.slug === 'baumech-configurator' || entry.slug === 'wordpress-performance')
 usePortfolioSeo(
   'Вадим Бычков — фронтенд-разработчик · Портфолио',
@@ -9,24 +9,31 @@ usePortfolioSeo(
   'home',
   'Вадим Бычков, Vadim Bychkov, фронтенд-разработчик, frontend-разработчик, веб-разработка, портфолио',
 )
-useHead({
-  script: [{
-    type: 'application/ld+json',
-    textContent: JSON.stringify({
-      '@context': 'https://schema.org',
-      '@type': 'ProfilePage',
-      mainEntity: {
-        '@type': 'Person',
-        name: profile.name,
-        alternateName: 'Vadim Bychkov',
-        jobTitle: profile.role,
-        url: new URL(base, siteOrigin).href,
-        image: new URL(`${base}portrait.webp`, siteOrigin).href,
-        sameAs: [profile.github],
-      },
-    }),
-  }],
-})
+usePortfolioSchema((site, personId) => [
+  {
+    '@type': 'WebSite',
+    '@id': new URL('#website', site).href,
+    url: site.href,
+    name: 'Вадим Бычков · Портфолио',
+    inLanguage: 'ru',
+    publisher: { '@id': personId },
+  },
+  {
+    '@type': 'ProfilePage',
+    url: site.href,
+    mainEntity: { '@id': personId },
+  },
+  {
+    '@type': 'Person',
+    '@id': personId,
+    name: profile.name,
+    alternateName: 'Vadim Bychkov',
+    jobTitle: profile.role,
+    url: site.href,
+    image: new URL('portrait.webp', site).href,
+    sameAs: [profile.github],
+  },
+])
 </script>
 
 <template>

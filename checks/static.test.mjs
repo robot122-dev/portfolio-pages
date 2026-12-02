@@ -23,6 +23,14 @@ const pages = {
   '404.html': 'Страница не найдена',
 }
 
+function structuredData(html) {
+  const scripts = [...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([^<]+)<\/script>/g)]
+  assert.equal(scripts.length, 1)
+  const data = JSON.parse(scripts[0][1])
+  assert.equal(data['@context'], 'https://schema.org')
+  return data['@graph']
+}
+
 test('публикуются HTML, клиентская навигация и политика скриптов для всех страниц', async () => {
   await readFile(resolve(output, '.nojekyll'))
   const indexableUrls = []
@@ -78,9 +86,28 @@ test('публикуются HTML, клиентская навигация и п
   assert.equal(robots, `User-agent: *\nAllow: /\nSitemap: ${new URL(base + 'sitemap.xml', origin).href}\n`)
   const home = await readFile(resolve(output, 'index.html'), 'utf8')
   assert.match(home, /<meta name="keywords" content="[^"]*фронтенд-разработчик/)
-  const profileData = JSON.parse(home.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1])
-  assert.equal(profileData['@type'], 'ProfilePage')
-  assert.equal(profileData.mainEntity.url, new URL(base, origin).href)
+  const site = new URL(base, origin)
+  const [website, profilePage, person] = structuredData(home)
+  assert.equal(website['@type'], 'WebSite')
+  assert.equal(website.url, site.href)
+  assert.equal(profilePage['@type'], 'ProfilePage')
+  assert.equal(person['@type'], 'Person')
+  assert.equal(profilePage.mainEntity['@id'], person['@id'])
+  assert.equal(website.publisher['@id'], person['@id'])
+  const archive = await readFile(resolve(output, 'work/index.html'), 'utf8')
+  const [collection] = structuredData(archive)
+  assert.equal(collection['@type'], 'CollectionPage')
+  const cases = indexableUrls.filter(url => url.startsWith(new URL('work/', site).href) && url !== collection.url)
+  assert.deepEqual(collection.mainEntity.itemListElement.map(item => item.url).sort(), cases.sort())
+  for (const url of cases) {
+    const path = new URL(url).pathname.slice(base.length)
+    const [article, breadcrumbs] = structuredData(await readFile(resolve(output, path, 'index.html'), 'utf8'))
+    assert.equal(article['@type'], 'Article')
+    assert.equal(article.mainEntityOfPage, url)
+    assert.equal(article.author['@id'], person['@id'])
+    assert.equal(breadcrumbs['@type'], 'BreadcrumbList')
+    assert.deepEqual(breadcrumbs.itemListElement.map(crumb => crumb.item), [site.href, collection.url, url])
+  }
   for (const icon of ['favicon.ico', 'favicon-120.png', 'apple-touch-icon.png', 'site.webmanifest']) {
     assert.ok(home.includes(`href="${base}${icon}"`), icon)
   }
@@ -95,6 +122,9 @@ test('публикуются HTML, клиентская навигация и п
   const wordpress = await readFile(resolve(output, 'work/wordpress-performance/index.html'), 'utf8')
   assert.match(wordpress, /<meter[^>]*value="36"[^>]*max="215"/)
   const about = await readFile(resolve(output, 'experience/index.html'), 'utf8')
+  const [aboutPage] = structuredData(about)
+  assert.equal(aboutPage['@type'], 'AboutPage')
+  assert.equal(aboutPage.mainEntity['@id'], person['@id'])
   assert.ok(about.includes('href="' + base + 'case-lab-javascript.webp"'))
   assert.ok(about.includes('src="' + base + 'case-lab-javascript.webp"'))
   assert.match(about, /yandex-design-diploma-1\.webp" data-pswp-width="2100" data-pswp-height="1485"/)

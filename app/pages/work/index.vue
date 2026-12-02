@@ -7,6 +7,20 @@ usePortfolioSeo(
   'work',
   'кейсы веб-разработки, BAUMECH, Vue, Nuxt, оптимизация WordPress, интеграция с 1С',
 )
+usePortfolioSchema(site => [{
+  '@type': 'CollectionPage',
+  url: new URL('work/', site).href,
+  name: 'Архив работ',
+  mainEntity: {
+    '@type': 'ItemList',
+    itemListOrder: 'https://schema.org/ItemListUnordered',
+    itemListElement: work.map(entry => ({
+      '@type': 'ListItem',
+      name: entry.title,
+      url: new URL(`work/${entry.slug}/`, site).href,
+    })),
+  },
+}])
 </script>
 
 <template>
