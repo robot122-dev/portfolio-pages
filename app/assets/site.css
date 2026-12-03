@@ -872,22 +872,26 @@ a:focus-visible { outline: 2px solid var(--rust); outline-offset: 5px; }
   .analytics-actions .button { font-size: .875rem; padding-inline: .6rem; }
 }
 
-.winter-garland {
+.winter-garlands {
   position: absolute;
-  inset: 50% auto auto calc(max((100% - 79rem) / 2, clamp(1rem, 4.5vw, 5rem)) + 2.6rem);
-  width: clamp(9rem, 24vw, 20rem);
-  height: auto;
-  transform: translateY(-50%);
-  overflow: visible;
+  inset: 100% 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(.55rem, 1.6vw, 1.4rem);
   pointer-events: none;
 }
 
+.winter-garland { display: block; width: 100%; height: auto; overflow: visible; }
+
 @media (max-width: 36rem) {
-  .winter-garland {
-    inset: 100% auto auto 0;
-    width: min(52%, 14rem);
-    transform: none;
+  .winter-garlands {
+    inset-inline-end: auto;
+    margin-inline-start: 1rem;
+    width: min(56%, 14rem);
+    grid-template-columns: minmax(0, 1fr);
   }
+
+  .winter-garland + .winter-garland { display: none; }
 }
 
 .winter-wire {
@@ -896,6 +900,15 @@ a:focus-visible { outline: 2px solid var(--rust); outline-offset: 5px; }
   stroke-width: 1px;
   vector-effect: non-scaling-stroke;
 }
+
+.winter-hook {
+  fill: none;
+  stroke: #6c5b42;
+  stroke-width: 1.3px;
+  stroke-linecap: round;
+}
+
+.winter-hook circle:first-of-type { fill: #d5b278; }
 
 .winter-bulb--champagne { --winter-glass: #ffdda0; --winter-rim: #a97536; }
 .winter-bulb--cranberry { --winter-glass: #f5b0a4; --winter-rim: #a4544b; }
@@ -921,8 +934,8 @@ a:focus-visible { outline: 2px solid var(--rust); outline-offset: 5px; }
 
 @media (prefers-reduced-motion: no-preference) {
   .winter-bulb--flicker .winter-bulb-light { animation: winter-flicker 25s infinite; }
-  .winter-bulb--flicker:nth-of-type(6) .winter-bulb-light { animation-delay: -8s; }
-  .winter-bulb--flicker:nth-of-type(9) .winter-bulb-light { animation-delay: -14s; }
+  .winter-garland:nth-child(2n) .winter-bulb--flicker .winter-bulb-light { animation-delay: -8s; }
+  .winter-garland:nth-child(n+3) .winter-bulb--flicker .winter-bulb-light { animation-duration: 29s; }
 
   @keyframes winter-flicker {
     0%, 76%, 82%, 88%, 100% { opacity: 1; }
@@ -966,5 +979,5 @@ a:focus-visible { outline: 2px solid var(--rust); outline-offset: 5px; }
 }
 
 @media print {
-  .winter-garland, .winter-monogram-hat, .winter-snow { display: none; }
+  .winter-garlands, .winter-monogram-hat, .winter-snow { display: none; }
 }
