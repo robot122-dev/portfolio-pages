@@ -6,6 +6,17 @@ const canonicalPath = computed(() => base + (route.path === '/' ? '' : route.pat
 const canonical = computed(() => new URL(canonicalPath.value, siteOrigin).href)
 const navigation = useTemplateRef<HTMLDetailsElement>('navigation')
 const menuToggle = useTemplateRef<HTMLElement>('menuToggle')
+const snowEnabled = ref(true)
+const snowPreference = 'portfolio-snow'
+
+function toggleSnow() {
+  snowEnabled.value = !snowEnabled.value
+  try {
+    localStorage.setItem(snowPreference, snowEnabled.value ? 'on' : 'off')
+  } catch {
+    // The button still works for this visit when storage is unavailable.
+  }
+}
 
 function closeMenu() {
   if (!navigation.value?.open) return
@@ -18,7 +29,14 @@ function dismissMenu(event: PointerEvent) {
 }
 
 watch(() => route.fullPath, closeMenu)
-onMounted(() => document.addEventListener('pointerdown', dismissMenu))
+onMounted(() => {
+  document.addEventListener('pointerdown', dismissMenu)
+  try {
+    snowEnabled.value = localStorage.getItem(snowPreference) !== 'off'
+  } catch {
+    // Use the default when storage is unavailable.
+  }
+})
 onUnmounted(() => document.removeEventListener('pointerdown', dismissMenu))
 
 useHead(() => ({
@@ -84,7 +102,22 @@ useSeoMeta({
 
   <div id="analytics-dock" class="analytics-dock"></div>
 
-  <WinterDecor />
+  <button
+    v-if="route.path !== '/not-found'"
+    class="winter-snow-toggle"
+    type="button"
+    aria-label="Снег"
+    :aria-pressed="snowEnabled"
+    :title="snowEnabled ? 'Выключить снег' : 'Включить снег'"
+    @click="toggleSnow"
+  >
+    <svg width="22" height="22" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" aria-hidden="true">
+      <path class="winter-snowflake" d="M10 2.5v15M3.5 6.25l13 7.5m0-7.5-13 7.5M8 4l2 2 2-2m-4 12 2-2 2 2M4.75 8.75l2.7-.75-.75-2.7m8.55 5.95-2.7.75.75 2.7m1.95-5.95-2.7-.75.75-2.7m-8.55 5.95 2.7.75-.75 2.7" />
+      <path v-if="!snowEnabled" d="m3 17 14-14" stroke-width="1.6" />
+    </svg>
+  </button>
+
+  <WinterDecor v-if="snowEnabled && route.path !== '/not-found'" />
 
   <div class="reading-progress" aria-hidden="true">
     <div class="reading-track">

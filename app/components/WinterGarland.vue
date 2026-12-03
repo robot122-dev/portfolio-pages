@@ -2,8 +2,6 @@
 const strandDepths = [24, 28, 25, 27]
 const colors = ['champagne', 'cranberry', 'frost']
 const bulbPoints = [3, 6, 9, 12, 15, 18, 21]
-const startX = 5
-const endX = 315
 const pinY = 7
 const segments = 24
 const viewWidth = 320
@@ -45,7 +43,7 @@ const strands = computed(() => strandDepths.map((depth, strand) => {
   const points = Array.from({ length: segments + 1 }, (_, index) => {
     const position = index / segments
     return {
-      x: startX + position * (endX - startX),
+      x: position * viewWidth,
       y: restingY(position, depth) + active.reduce((y, impulse) => y + displacement(position, impulse, time), 0),
     }
   })
@@ -60,7 +58,9 @@ const strands = computed(() => strandDepths.map((depth, strand) => {
       return {
         color: colors[(index + strand) % colors.length],
         flicker: index === (strand * 2 + 1) % bulbPoints.length,
-        transform: `translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${angle.toFixed(2)})`,
+        x: `${x / viewWidth * 100}%`,
+        y: `${(y / viewHeight * 100).toFixed(2)}%`,
+        angle: angle.toFixed(2),
       }
     }),
   }
@@ -85,8 +85,7 @@ function nudge(event: PointerEvent) {
         event.clientX < rect.left || event.clientX > rect.right) continue
 
     const strand = Number(svg.dataset.strand)
-    const x = (event.clientX - rect.left) * viewWidth / rect.width
-    const position = (x - startX) / (endX - startX)
+    const position = (event.clientX - rect.left) / rect.width
     if (position <= .04 || position >= .96) return
 
     const wireY = rect.top + restingY(position, strandDepths[strand]!) * rect.height / viewHeight
@@ -129,14 +128,13 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div ref="garland-row" class="winter-garlands wrap" aria-hidden="true">
+  <div ref="garland-row" class="winter-garlands" aria-hidden="true">
     <svg
       v-for="(strand, index) in strands"
       :key="index"
       ref="strand-elements"
       :data-strand="index"
       class="winter-garland"
-      :viewBox="`0 0 ${viewWidth} ${viewHeight}`"
       focusable="false"
     >
       <defs>
@@ -146,25 +144,41 @@ onUnmounted(() => {
           <stop offset="1" stop-color="#e3be7c" stop-opacity="0" />
         </radialGradient>
       </defs>
-      <path class="winter-wire" :d="strand.path" />
-      <g v-for="x in [startX, endX]" :key="x" class="winter-hook" :transform="`translate(${x})`">
-        <path d="M0-.4V3.1m0 0a2 2 0 1 0 0 4a2 2 0 1 0 0-4" />
-        <circle cy="1.1" r="1.65" />
-      </g>
-      <g
+      <svg width="100%" height="100%" :viewBox="`0 0 ${viewWidth} ${viewHeight}`" preserveAspectRatio="none">
+        <path class="winter-wire" :d="strand.path" />
+      </svg>
+      <svg
+        v-for="edge in ['start', 'end']"
+        :key="edge"
+        class="winter-hook"
+        :class="`winter-hook--${edge}`"
+        :x="edge === 'start' ? '0%' : '100%'"
+        :y="`${pinY / viewHeight * 100}%`"
+        width="1"
+        height="1"
+      >
+        <path d="M0-7.4v3.5a2 2 0 1 0 0 4a2 2 0 1 0 0-4" />
+        <circle cy="-5.9" r="1.65" />
+      </svg>
+      <svg
         v-for="(bulb, bulbIndex) in strand.bulbs"
         :key="bulbIndex"
         class="winter-bulb"
         :class="[`winter-bulb--${bulb.color}`, { 'winter-bulb--flicker': bulb.flicker }]"
-        :transform="bulb.transform"
+        :x="bulb.x"
+        :y="bulb.y"
+        width="1"
+        height="1"
       >
-        <rect x="-1.6" y="-1" width="3.2" height="3.4" rx=".7" fill="#455047" />
-        <g class="winter-bulb-light">
-          <circle cy="5" r="10" :fill="`url(#winter-bulb-halo-${index})`" />
-          <path class="winter-lamp" d="M-1.65 2.1C-2.6 3.7-3.25 5.3-2.5 7.2C-2 8.6-1 9.45 0 9.7C1 9.45 2 8.6 2.5 7.2C3.25 5.3 2.6 3.7 1.65 2.1Z" />
-          <path d="M-.9 4.2C-1.4 5-1.45 5.8-1.2 6.5" fill="none" stroke="#fffdf4" stroke-width=".8" stroke-linecap="round" />
+        <g :transform="`rotate(${bulb.angle})`">
+          <rect x="-1.6" y="-1" width="3.2" height="3.4" rx=".7" fill="#455047" />
+          <g class="winter-bulb-light">
+            <circle cy="5" r="10" :fill="`url(#winter-bulb-halo-${index})`" />
+            <path class="winter-lamp" d="M-1.65 2.1C-2.6 3.7-3.25 5.3-2.5 7.2C-2 8.6-1 9.45 0 9.7C1 9.45 2 8.6 2.5 7.2C3.25 5.3 2.6 3.7 1.65 2.1Z" />
+            <path d="M-.9 4.2C-1.4 5-1.45 5.8-1.2 6.5" fill="none" stroke="#fffdf4" stroke-width=".8" stroke-linecap="round" />
+          </g>
         </g>
-      </g>
+      </svg>
     </svg>
   </div>
 </template>
