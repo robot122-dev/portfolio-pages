@@ -1,29 +1,28 @@
 <script setup lang="ts">
 const bulbs = [
-  [12, 61, 22, 'amber'],
-  [43, 68, 8, 'rose'],
-  [77, 67, -10, 'mint'],
-  [111, 57, -19, 'amber'],
-  [143, 44, -21, 'rose'],
-  [175, 33, -13, 'mint'],
-  [208, 29, 1, 'amber'],
-  [241, 29, -3, 'rose'],
-  [273, 24, -12, 'mint'],
-  [305, 14, -18, 'amber'],
-  [334, 5, -16, 'rose'],
+  [19, 38, -10, 'champagne'],
+  [50, 40, 3, 'cranberry'],
+  [81, 37, 12, 'frost'],
+  [112, 28, 19, 'champagne'],
+  [143, 19, 13, 'cranberry'],
+  [174, 16, 1, 'frost'],
+  [206, 18, -4, 'champagne'],
+  [237, 17, 7, 'cranberry'],
+  [268, 11, 14, 'frost'],
+  [298, 5, 8, 'champagne'],
 ] as const
 </script>
 
 <template>
-  <svg class="winter-garland" viewBox="0 0 350 84" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+  <svg class="winter-garland" viewBox="0 0 320 56" aria-hidden="true" focusable="false">
     <defs>
       <radialGradient id="winter-bulb-halo">
-        <stop offset="0" stop-color="#fff4b8" stop-opacity=".95" />
-        <stop offset=".38" stop-color="#efbb59" stop-opacity=".55" />
-        <stop offset="1" stop-color="#efbb59" stop-opacity="0" />
+        <stop offset="0" stop-color="#e3be7c" stop-opacity=".8" />
+        <stop offset=".35" stop-color="#e3be7c" stop-opacity=".36" />
+        <stop offset="1" stop-color="#e3be7c" stop-opacity="0" />
       </radialGradient>
     </defs>
-    <path class="winter-wire" d="M-2 53C45 81 85 71 119 54C156 35 178 26 213 29S276 28 308 13Q334 2 352 1" />
+    <path class="winter-wire" d="M0 33C39 45 76 42 112 28S171 14 206 18S271 8 320 3" />
     <g
       v-for="([x, y, angle, color], index) in bulbs"
       :key="x"
@@ -31,11 +30,11 @@ const bulbs = [
       :class="[`winter-bulb--${color}`, { 'winter-bulb--flicker': index === 1 || index === 5 || index === 8 }]"
       :transform="`translate(${x} ${y}) rotate(${angle})`"
     >
-      <rect x="-1.5" y="-.5" width="3" height="3.2" rx=".7" fill="#455d4a" />
+      <rect x="-1.6" y="-1" width="3.2" height="3.4" rx=".7" fill="#455047" />
       <g class="winter-bulb-light">
-        <circle cy="5" r="9" fill="url(#winter-bulb-halo)" />
-        <path class="winter-lamp" d="M-1.6 2.3C-3 4-2.5 8.2 0 8.8C2.5 8.2 3 4 1.6 2.3Z" />
-        <path d="M-.7 4.3v1.2" stroke="#fffdf2" stroke-width=".65" stroke-linecap="round" />
+        <circle cy="5" r="10" fill="url(#winter-bulb-halo)" />
+        <path class="winter-lamp" d="M-1.65 2.1C-2.6 3.7-3.25 5.3-2.5 7.2C-2 8.6-1 9.45 0 9.7C1 9.45 2 8.6 2.5 7.2C3.25 5.3 2.6 3.7 1.65 2.1Z" />
+        <path d="M-.9 4.2C-1.4 5-1.45 5.8-1.2 6.5" fill="none" stroke="#fffdf4" stroke-width=".8" stroke-linecap="round" />
       </g>
     </g>
   </svg>
