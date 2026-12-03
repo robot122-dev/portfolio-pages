@@ -433,7 +433,7 @@ a:focus-visible { outline: 2px solid var(--rust); outline-offset: 5px; }
   width: calc(100% - 1rem);
   height: min(40rem, 75dvh);
   min-height: 0;
-  margin: .55rem auto 0;
+  margin: .55rem auto 1.125rem;
   border: 0;
   background: var(--white);
 }
@@ -449,6 +449,16 @@ a:focus-visible { outline: 2px solid var(--rust); outline-offset: 5px; }
   font-size: .85rem;
 }
 .contact-dialog-links a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+
+@media (max-width: 24rem) {
+  .contact-dialog { width: calc(100% - 1rem); }
+  /* The hosted form's footer needs a wider viewport than the dialog. */
+  .contact-dialog iframe { width: 100%; zoom: .93; }
+}
+
+@media (max-width: 22rem) {
+  .contact-dialog iframe { zoom: .84; }
+}
 
 @media (max-width: 45rem) {
   .contact-inner { grid-template-columns: minmax(0, 1fr); }
@@ -935,6 +945,13 @@ a:focus-visible { outline: 2px solid var(--rust); outline-offset: 5px; }
   width: 1.65rem;
   transform: rotate(9deg);
   pointer-events: none;
+}
+
+@media (width > 36rem) {
+  .winter-monogram-hat {
+    inset: -0.45rem -0.6rem auto auto;
+    transform: rotate(29deg);
+  }
 }
 
 .winter-snow { display: none; }
