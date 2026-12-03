@@ -18,6 +18,10 @@ function toggleSnow() {
   }
 }
 
+function scrollToTop() {
+  window.scrollTo({ top: 0 })
+}
+
 function closeMenu() {
   if (!navigation.value?.open) return
   if (navigation.value.contains(document.activeElement)) menuToggle.value?.focus()
@@ -89,6 +93,30 @@ useSeoMeta({
     <NuxtPage />
   </main>
 
+  <div class="site-tools">
+    <div v-if="route.path !== '/not-found'" class="site-tools-buttons">
+      <button class="site-tools-button" type="button" aria-label="Наверх" title="Наверх" @click="scrollToTop">
+        <svg width="22" height="22" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M10 16V4m-5 5 5-5 5 5" />
+        </svg>
+      </button>
+      <button
+        class="site-tools-button winter-snow-toggle"
+        type="button"
+        aria-label="Снег"
+        :aria-pressed="snowEnabled"
+        :title="snowEnabled ? 'Выключить снег' : 'Включить снег'"
+        @click="toggleSnow"
+      >
+        <svg width="22" height="22" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" aria-hidden="true">
+          <path class="winter-snowflake" d="M10 2.5v15M3.5 6.25l13 7.5m0-7.5-13 7.5M8 4l2 2 2-2m-4 12 2-2 2 2M4.75 8.75l2.7-.75-.75-2.7m8.55 5.95-2.7.75.75 2.7m1.95-5.95-2.7-.75.75-2.7m-8.55 5.95 2.7.75-.75 2.7" />
+          <path v-if="!snowEnabled" d="m3 17 14-14" stroke-width="1.6" />
+        </svg>
+      </button>
+    </div>
+    <div id="analytics-dock"></div>
+  </div>
+
   <footer id="contact" class="contact">
     <div class="wrap contact-inner">
       <div class="contact-copy">
@@ -99,23 +127,6 @@ useSeoMeta({
       <ContactForm />
     </div>
   </footer>
-
-  <div id="analytics-dock" class="analytics-dock"></div>
-
-  <button
-    v-if="route.path !== '/not-found'"
-    class="winter-snow-toggle"
-    type="button"
-    aria-label="Снег"
-    :aria-pressed="snowEnabled"
-    :title="snowEnabled ? 'Выключить снег' : 'Включить снег'"
-    @click="toggleSnow"
-  >
-    <svg width="22" height="22" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" aria-hidden="true">
-      <path class="winter-snowflake" d="M10 2.5v15M3.5 6.25l13 7.5m0-7.5-13 7.5M8 4l2 2 2-2m-4 12 2-2 2 2M4.75 8.75l2.7-.75-.75-2.7m8.55 5.95-2.7.75.75 2.7m1.95-5.95-2.7-.75.75-2.7m-8.55 5.95 2.7.75-.75 2.7" />
-      <path v-if="!snowEnabled" d="m3 17 14-14" stroke-width="1.6" />
-    </svg>
-  </button>
 
   <WinterDecor v-if="snowEnabled && route.path !== '/not-found'" />
 
